@@ -310,7 +310,7 @@ class DAO
     // retourne true si envoi correct, false en cas de problème d'envoi
     // modifié par Jim le 9/1/2018
     public function envoyerMdp($pseudo, $nouveauMdp) {
-        global $ADR_MAIL_EMETTEUR;
+        global $ADR_MAIL_EMETTEUR, $TITRE_APPLI;
         // si le pseudo n'est pas dans la table tracegps_utilisateurs :
         if ( $this->existePseudoUtilisateur($pseudo) == false ) return false;
         
@@ -318,9 +318,9 @@ class DAO
         $adrMail = $this->getUnUtilisateur($pseudo)->getAdrMail();
         
         // envoie un mail à l'utilisateur avec son nouveau mot de passe
-        $sujet = "Modification de votre mot de passe d'accès au service TraceGPS";
+        $sujet = "Modification de votre mot de passe d'accès au service " . $TITRE_APPLI;
         $message = "Cher(chère) " . $pseudo . "\n\n";
-        $message .= "Votre mot de passe d'accès au service service TraceGPS a été modifié.\n\n";
+        $message .= "Votre mot de passe d'accès au service " . $TITRE_APPLI . " a été modifié.\n\n";
         $message .= "Votre nouveau mot de passe est : " . $nouveauMdp ;
         $ok = Outils::envoyerMail ($adrMail, $sujet, $message, $ADR_MAIL_EMETTEUR);
         return $ok;

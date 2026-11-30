@@ -69,12 +69,12 @@ else {
         		    }
         		    else 
         		    {   // envoi d'un mail d'acceptation à l'intéressé
-            			$sujetMail = "Votre demande d'autorisation à un utilisateur du système TraceGPS";
+            			$sujetMail = "Votre demande d'autorisation à un utilisateur du système " . $TITRE_APPLI;
             			$contenuMail = "Cher ou chère " . $pseudoAutorise . "\n\n";
             			$contenuMail .= "Vous avez demandé à " . $pseudoAutorisant . " l'autorisation de consulter ses parcours.\n";
             			$contenuMail .= "Votre demande a été acceptée.\n\n";
             			$contenuMail .= "Cordialement.\n";
-            			$contenuMail .= "L'administrateur du système TraceGPS";
+            			$contenuMail .= "L'administrateur du système " . $TITRE_APPLI;
             			$ok = Outils::envoyerMail($adrMailDemandeur, $sujetMail, $contenuMail, $ADR_MAIL_EMETTEUR);
             			if ( ! $ok ) {
             			    $message = "Erreur : l'envoi du courriel au demandeur a rencontré un problème.";
@@ -88,12 +88,12 @@ else {
         		}
         		else {    // refus de la demande
         			// envoi d'un mail de rejet à l'intéressé
-        		    $sujetMail = "Votre demande d'autorisation à un utilisateur du système TraceGPS";
+        		    $sujetMail = "Votre demande d'autorisation à un utilisateur du système " . $TITRE_APPLI;
         		    $contenuMail = "Cher ou chère " . $pseudoAutorise . "\n\n";
         		    $contenuMail .= "Vous avez demandé à " . $pseudoAutorisant . " l'autorisation de consulter ses parcours.\n";
         		    $contenuMail .= "Votre demande a été refusée.\n\n";
         		    $contenuMail .= "Cordialement.\n";
-        		    $contenuMail .= "L'administrateur du système TraceGPS";
+        		    $contenuMail .= "L'administrateur du système " . $TITRE_APPLI;
         		    $ok = Outils::envoyerMail($adrMailDemandeur, $sujetMail, $contenuMail, $ADR_MAIL_EMETTEUR);
         		    if ( ! $ok ) {
         		        $message = "Erreur : l'envoi du courriel au demandeur a rencontré un problème.";

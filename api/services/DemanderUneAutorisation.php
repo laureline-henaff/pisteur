@@ -16,6 +16,9 @@
 
 // http://<hébergeur>/tracegps/api/DemanderMdp
 // connexion du serveur web à la base MySQL
+// cette variable globale est définie dans le fichier modele/parametres.php
+global $TITRE_APPLI;
+
 $dao = new DAO();
 
 //Classe outil
@@ -50,7 +53,7 @@ else {
             $adresseDemandeur = $user1->getAdrMail();
             $user2 = $dao->getUnUtilisateur($pseudoDestinataire);
             $adresseAutreMembre = $user2->getAdrMail();
-            $sujet = "Demande d'autorisation de la part d'un utilisateur du système TraceGPS";
+            $sujet = "Demande d'autorisation de la part d'un utilisateur du système " . $TITRE_APPLI;
             // envoie un courriel  à l'utilisateur avec son nouveau mot de passe
             $ok = Outils::envoyerMail($adresseAutreMembre, $sujet, $texteMessage, $adresseDemandeur);
             if ( ! $ok ) {

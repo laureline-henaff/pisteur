@@ -63,12 +63,12 @@ else {
                 else {
                     // la suppression a fonctionné et l'utilisateur souhaite envoyer un courriel pour avertir l'intéressé
                     $adrMail = $utilisateurDestinataire->getAdrMail();
-                    $sujetMail = "Suppression d'autorisation de la part d'un utilisateur du système TraceGPS";
+                    $sujetMail = "Suppression d'autorisation de la part d'un utilisateur du système " . $TITRE_APPLI;
                     $contenuMail = "Cher ou chère " . $pseudoDestinataire . "\n\n";
-                    $contenuMail .= "L'utilisateur " . $utilisateurAutorisant->getPseudo() . " du système TraceGPS vous retire l'autorisation de suivre ses parcours.\n\n";
+                    $contenuMail .= "L'utilisateur " . $utilisateurAutorisant->getPseudo() . " du système " . $TITRE_APPLI . " vous retire l'autorisation de suivre ses parcours.\n\n";
                     $contenuMail .= "Voici son message : " . $texteMessage . "\n\n";
                     $contenuMail .= "Cordialement.\n";
-                    $contenuMail .= "L'administrateur du système TraceGPS";
+                    $contenuMail .= "L'administrateur du système " . $TITRE_APPLI;
                     
                     $ok = Outils::envoyerMail($adrMail, $sujetMail, $contenuMail, $ADR_MAIL_EMETTEUR);
                     if ( ! $ok ) {

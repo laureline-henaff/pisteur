@@ -15,6 +15,9 @@
 //     http://<hébergeur>/tracegps/api/CreerUnUtilisateur?pseudo=turlututu&adrMail=delasalle.sio.eleves@gmail.com&numTel=1122334455&lang=xml
 
 // connexion du serveur web à la base MySQL
+// cette variable globale est définie dans le fichier modele/parametres.php
+global $TITRE_APPLI;
+
 $dao = new DAO();
 
 // Récupération des données transmises
@@ -63,7 +66,7 @@ else {
     			}
     			else {
     				// envoi d'un mail de confirmation de l'enregistrement
-    			    $sujet = "Création de votre compte dans le système TraceGPS";
+    			    $sujet = "Création de votre compte dans le système " . $TITRE_APPLI;
     			    $contenuMail = "Vous venez de vous créer un compte utilisateur.\n\n";
     			    $contenuMail .= "Les données enregistrées sont :\n\n";
     			    $contenuMail .= "Votre pseudo : " . $pseudo . "\n";

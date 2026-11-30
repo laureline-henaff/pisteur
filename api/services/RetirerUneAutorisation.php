@@ -16,6 +16,9 @@
 
 // http://<hébergeur>/tracegps/api/DemanderMdp
 // connexion du serveur web à la base MySQL
+// cette variable globale est définie dans le fichier modele/parametres.php
+global $TITRE_APPLI;
+
 $dao = new DAO();
 
 //Récupération du pseudo de l'utilisateur
@@ -72,7 +75,7 @@ else
                         $adresseDemandeur = $user1->getAdrMail();
                         $user2 = $dao->getUnUtilisateur($pseudoARetirer);
                         $adresseAutreMembre = $user2->getAdrMail();
-                        $sujet = "Suppression d'autorisation de la part d'un utilisateur du système TraceGPS";
+                        $sujet = "Suppression d'autorisation de la part d'un utilisateur du système " . $TITRE_APPLI;
                         // envoie un courriel  à l'utilisateur à qui on a supprimé l'autorisation
                         $ok = Outils::envoyerMail($adresseAutreMembre, $sujet, $texteMessage, $adresseDemandeur);
                         if ( ! $ok ) 

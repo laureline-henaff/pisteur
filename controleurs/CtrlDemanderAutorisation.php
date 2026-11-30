@@ -50,9 +50,9 @@ else {
                 // envoi d'un mail de confirmation de l'enregistrement
                 $utilisateurDestinataire = $dao->getUnUtilisateur($pseudoDestinataire);
                 $adrMail = $utilisateurDestinataire->getAdrMail();
-                $sujetMail = "Demande d'autorisation de la part d'un utilisateur du système TraceGPS";
+                $sujetMail = "Demande d'autorisation de la part d'un utilisateur du système " . $TITRE_APPLI;
                 $contenuMail = "Cher ou chère " . $pseudoDestinataire . "\n\n";
-                $contenuMail .= "Un utilisateur du système TraceGPS vous demande l'autorisation de suivre vos parcours.\n\n";
+                $contenuMail .= "Un utilisateur du système " . $TITRE_APPLI . " vous demande l'autorisation de suivre vos parcours.\n\n";
                 $contenuMail .= "Voici les données le concernant :\n\n";
                 $contenuMail .= "Son pseudo : " . $utilisateurDemandeur->getPseudo() . "\n";
                 $contenuMail .= "Son adresse mail : " . $utilisateurDemandeur->getAdrMail() . "\n";
