@@ -1,8 +1,8 @@
-# sillage
+# pisteur
 
 > Enregistrez vos parcours, suivez ceux des autres.
 
-**sillage** (anciennement *TraceGPS*) est une application de **suivi de parcours sportifs en extérieur** (course, randonnée, vélo…), réalisée dans le cadre du PPE du BTS SIO.
+**pisteur** (anciennement *TraceGPS*) est une application de **suivi de parcours sportifs en extérieur** (course, randonnée, vélo…), réalisée dans le cadre du PPE du BTS SIO.
 Pendant l'effort, l'utilisateur enregistre son parcours point par point (position, altitude, rythme cardiaque). Les personnes qu'il y autorise peuvent suivre ce tracé en direct ou le consulter une fois terminé.
 
 ## Fonctionnalités
