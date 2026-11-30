@@ -16,7 +16,7 @@
 //     http://<hébergeur>/tracegps/api/ValiderDemandeAutorisation?a=13e3668bbee30b004380052b086457b014504b3e&b=oxygen&c=europa&d=1
 	
 // ces variables globales sont définies dans le fichier modele/parametres.php
-global $ADR_MAIL_EMETTEUR, $ADR_SERVICE_WEB;
+global $ADR_MAIL_EMETTEUR, $ADR_SERVICE_WEB, $TITRE_APPLI;
 
 // connexion du serveur web à la base MySQL
 $dao = new DAO();
@@ -69,12 +69,12 @@ else {
         		    }
         		    else 
         		    {   // envoi d'un mail d'acceptation à l'intéressé
-            			$sujetMail = "Votre demande d'autorisation à un utilisateur du système TraceGPS";
+            			$sujetMail = "Votre demande d'autorisation à un utilisateur du système " . $TITRE_APPLI;
             			$contenuMail = "Cher ou chère " . $pseudoAutorise . "\n\n";
             			$contenuMail .= "Vous avez demandé à " . $pseudoAutorisant . " l'autorisation de consulter ses parcours.\n";
             			$contenuMail .= "Votre demande a été acceptée.\n\n";
             			$contenuMail .= "Cordialement.\n";
-            			$contenuMail .= "L'administrateur du système TraceGPS";
+            			$contenuMail .= "L'administrateur du système " . $TITRE_APPLI;
             			$ok = Outils::envoyerMail($adrMailDemandeur, $sujetMail, $contenuMail, $ADR_MAIL_EMETTEUR);
             			if ( ! $ok ) {
             			    $message = "Erreur : l'envoi du courriel au demandeur a rencontré un problème.";
@@ -88,12 +88,12 @@ else {
         		}
         		else {    // refus de la demande
         			// envoi d'un mail de rejet à l'intéressé
-        		    $sujetMail = "Votre demande d'autorisation à un utilisateur du système TraceGPS";
+        		    $sujetMail = "Votre demande d'autorisation à un utilisateur du système " . $TITRE_APPLI;
         		    $contenuMail = "Cher ou chère " . $pseudoAutorise . "\n\n";
         		    $contenuMail .= "Vous avez demandé à " . $pseudoAutorisant . " l'autorisation de consulter ses parcours.\n";
         		    $contenuMail .= "Votre demande a été refusée.\n\n";
         		    $contenuMail .= "Cordialement.\n";
-        		    $contenuMail .= "L'administrateur du système TraceGPS";
+        		    $contenuMail .= "L'administrateur du système " . $TITRE_APPLI;
         		    $ok = Outils::envoyerMail($adrMailDemandeur, $sujetMail, $contenuMail, $ADR_MAIL_EMETTEUR);
         		    if ( ! $ok ) {
         		        $message = "Erreur : l'envoi du courriel au demandeur a rencontré un problème.";
@@ -114,7 +114,7 @@ unset($dao);   // ferme la connexion à MySQL
 <html>
 <head>
 	<meta charset="utf-8">
-	<title>Validation TraceGPS</title>
+	<title>Validation <?php echo $TITRE_APPLI; ?></title>
 	<style type="text/css">body {font-family: Arial, Helvetica, sans-serif; font-size: small;}</style>
 </head>
 <body>

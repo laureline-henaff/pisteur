@@ -80,8 +80,8 @@ else {
                     }
                     else {
                         // envoi d'un mail de confirmation de l'enregistrement
-                        $sujet = "Création de votre compte administrateur dans le système TraceGPS";
-                        $contenuMail = "L'administrateur du système TraceGPS vient de vous créer un compte administrateur.\n\n";
+                        $sujet = "Création de votre compte administrateur dans le système " . $TITRE_APPLI;
+                        $contenuMail = "L'administrateur du système " . $TITRE_APPLI . " vient de vous créer un compte administrateur.\n\n";
                         $contenuMail .= "Les données enregistrées sont :\n\n";
                         $contenuMail .= "Votre pseudo : " . $pseudo . "\n";
                         $contenuMail .= "Votre mot de passe : " . $password . " (nous vous conseillons de le changer lors de la première connexion)\n";

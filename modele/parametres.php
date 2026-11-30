@@ -16,7 +16,7 @@ $PARAM_PWD = "spgecart";		// son mot de passe
 global $TITRE_APPLI, $NOM_APPLI, $CLE_API, $FREQUENCE_AFFICHAGE, $ADR_MAIL_EMETTEUR, $ADR_SERVICE_WEB;
 
 // titre de l'application (en entête des vues)
-$TITRE_APPLI = "TraceGPS";
+$TITRE_APPLI = "pisteur";
 
 // nom de l'application (en pied de page des vues)
 $NOM_APPLI = "Suivi de parcours sportifs en extérieur";

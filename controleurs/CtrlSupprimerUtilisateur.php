@@ -65,8 +65,8 @@ else {
                     else {
                         // envoi d'un mail de confirmation de la suppression
                         $adrMail = $unUtilisateur->getAdrMail();
-                        $sujet = "Suppression de votre compte dans le système TraceGPS";
-                        $contenuMail = "Bonjour " . $pseudoUtilisateurASupprimer . "\n\nL'administrateur du service TraceGPS vient de supprimer votre compte utilisateur.";
+                        $sujet = "Suppression de votre compte dans le système " . $TITRE_APPLI;
+                        $contenuMail = "Bonjour " . $pseudoUtilisateurASupprimer . "\n\nL'administrateur du service " . $TITRE_APPLI . " vient de supprimer votre compte utilisateur.";
                         
                         $ok = Outils::envoyerMail($adrMail, $sujet, $contenuMail, $ADR_MAIL_EMETTEUR);
                         if ( ! $ok ) {

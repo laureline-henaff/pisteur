@@ -73,7 +73,7 @@ else {
     			}
     			else {
     				// envoi d'un mail de confirmation de l'enregistrement
-    				$sujet = "Création de votre compte dans le système TraceGPS";
+    				$sujet = "Création de votre compte dans le système " . $TITRE_APPLI;
     				$contenuMail = "Vous venez de vous créer un compte utilisateur.\n\n";
     				$contenuMail .= "Les données enregistrées sont :\n\n";
     				$contenuMail .= "Votre pseudo : " . $pseudo . "\n";

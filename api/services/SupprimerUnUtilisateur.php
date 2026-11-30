@@ -15,6 +15,9 @@
 //     http://<hébergeur>/tracegps/api/SupprimerUnUtilisateur?pseudo=admin&mdp=ff9fff929a1292db1c00e3142139b22ee4925177&pseudoAsupprimer=oxygen&lang=xml
 
 // connexion du serveur web à la base MySQL
+// cette variable globale est définie dans le fichier modele/parametres.php
+global $TITRE_APPLI;
+
 $dao = new DAO();
 	
 // Récupération des données transmises
@@ -66,8 +69,8 @@ else {
                     else {
                         // envoi d'un mail de confirmation de la suppression
                         $adrMail = $unUtilisateur->getAdrMail();
-                        $sujet = "Suppression de votre compte dans le système TraceGPS";
-                        $contenuMail = "Bonjour " . $pseudoAsupprimer . "\n\nL'administrateur du service TraceGPS vient de supprimer votre compte utilisateur.";
+                        $sujet = "Suppression de votre compte dans le système " . $TITRE_APPLI;
+                        $contenuMail = "Bonjour " . $pseudoAsupprimer . "\n\nL'administrateur du service " . $TITRE_APPLI . " vient de supprimer votre compte utilisateur.";
                         
                         // cette variable globale est définie dans le fichier modele/parametres.php
                         global $ADR_MAIL_EMETTEUR;

@@ -81,8 +81,8 @@
 			<div data-role="content">
 				<div data-role="collapsible-set">
 					<div data-role="collapsible">
-						<h3>Bienvenue sur TraceGPS...</h3>
-						<p>L'application <b>TraceGPS</b> vous propose les services suivants :</p>
+						<h3>Bienvenue sur <?php echo $TITRE_APPLI; ?>...</h3>
+						<p>L'application <b><?php echo $TITRE_APPLI; ?></b> vous propose les services suivants :</p>
 						<ul>
 							<li>Créer une trace de votre activité sportive</li>
 							<li>Autoriser un proche à voir vos traces</li>
