@@ -16,7 +16,7 @@
 //     http://<hébergeur>/tracegps/api/ValiderDemandeAutorisation?a=13e3668bbee30b004380052b086457b014504b3e&b=oxygen&c=europa&d=1
 	
 // ces variables globales sont définies dans le fichier modele/parametres.php
-global $ADR_MAIL_EMETTEUR, $ADR_SERVICE_WEB;
+global $ADR_MAIL_EMETTEUR, $ADR_SERVICE_WEB, $TITRE_APPLI;
 
 // connexion du serveur web à la base MySQL
 $dao = new DAO();
@@ -114,7 +114,7 @@ unset($dao);   // ferme la connexion à MySQL
 <html>
 <head>
 	<meta charset="utf-8">
-	<title>Validation TraceGPS</title>
+	<title>Validation <?php echo $TITRE_APPLI; ?></title>
 	<style type="text/css">body {font-family: Arial, Helvetica, sans-serif; font-size: small;}</style>
 </head>
 <body>
