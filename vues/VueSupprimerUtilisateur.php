@@ -29,25 +29,24 @@
 			</div>
 			
 			<div data-role="content">
-				<h4 style="text-align: center; margin-top: 10px; margin-bottom: 10px;">Supprimer un compte utilisateur</h4>
+				<h2 class="titre-page">Supprimer un compte utilisateur</h2>
 				<?php if ($typeMessage != 'information')    // si la suppression vient de se faire, ne pas afficher le formulaire
 				{ ?>
-    				<p>Vous souhaitez supprimer cet utilisateur :</p>
-    				<p>Pseudo : <?php echo $unUtilisateur->getPseudo(); ?><br>
-					Email : <?php echo $unUtilisateur->getAdrMail(); ?><br>
-					N° tél : <?php echo $unUtilisateur->getNumTel(); ?><br>
-					Date création : <?php echo $unUtilisateur->getDateCreation(); ?><br>
-					<?php if ($unUtilisateur->getNbTraces() > 0) echo 'Date dernière trace : '. $unUtilisateur->getDateDerniereTrace() . '<br>';?>
-					Nombre de traces : <?php echo $unUtilisateur->getNbTraces(); ?></p>
+    				<div class="note note-alerte"><?php echo icone('alerte'); ?><p>Vous souhaitez supprimer cet utilisateur. Cette action est définitive.</p></div>
+    				<ul data-role="listview" data-icon="false">
+    					<li><a href="#"><?php echo contenuLigneUtilisateur($unUtilisateur); ?></a></li>
+    				</ul>
     				
+    				<div class="carte-blanche">
     				<form action="index.php?action=SupprimerUtilisateur&pseudoUtilisateurASupprimer=<?php echo $pseudoUtilisateurASupprimer; ?>" method="post" data-ajax="false">
     					<p style="margin-top: 0px; margin-bottom: 0px;">
     						<a href="index.php?action=ChoisirUtilisateurASupprimer" data-role="button" data-mini="true" data-transition="<?php echo $transition; ?>">Choisir un autre utilisateur</a>
     					</p>
     					<div data-role="fieldcontain">
-    						<input type="submit" name="btnSupprimerUtilisateur" id="btnSupprimerUtilisateur" value="Supprimer l'utilisateur" data-mini="true">
+    						<input type="submit" name="btnSupprimerUtilisateur" id="btnSupprimerUtilisateur" data-wrapper-class="bouton-danger" value="Supprimer l'utilisateur" data-mini="true">
     					</div>
     				</form>
+</div>
     				<?php 
 				} ?>
 			</div>

@@ -29,19 +29,20 @@
 			</div>
 			
 			<div data-role="content">
-				<h4 style="text-align: center; margin-top: 0px; margin-bottom: 0px;">Demander une autorisation</h4>
+				<h2 class="titre-page">Demander une autorisation</h2>
 				<?php if ($typeMessage != 'information')    // si la demande vient de se faire, ne pas afficher le formulaire
 				{ ?>
-    				<p>Vous demandez à <b><?php echo $pseudoDestinataire; ?></b> l'autorisation de consulter ses parcours. Adressez lui un message et indiquez vos noms et prénoms.</p>
+    				<p>Vous demandez à <b><?php echo e($pseudoDestinataire); ?></b> l'autorisation de consulter ses parcours. Adressez lui un message et indiquez vos noms et prénoms.</p>
     				<p>La demande lui sera immédiatement transmise et s'il accepte, vous serez averti par courriel.</p>
+    				<div class="carte-blanche">
     				<form action="index.php?action=DemanderAutorisation&pseudoDestinataire=<?php echo $pseudoDestinataire; ?>" method="post" data-ajax="false">
     					<div data-role="fieldcontain" class="ui-hide-label">
     						<label for="txtTexteMessage">Message :</label>
-    						<textarea rows="10" name="txtTexteMessage" id="txtTexteMessage" required placeholder="Votre message"><?php echo $texteMessage; ?></textarea>
+    						<textarea rows="10" name="txtTexteMessage" id="txtTexteMessage" required placeholder="Votre message"><?php echo e($texteMessage); ?></textarea>
     					</div>
     					<div data-role="fieldcontain" class="ui-hide-label">
     						<label for="txtNomPrenom">Nom et prénom :</label>
-    						<input type="text" name="txtNomPrenom" id="txtNomPrenom" required placeholder="Vos nom et prénom" value="<?php echo $nomPrenom; ?>">
+    						<input type="text" name="txtNomPrenom" id="txtNomPrenom" required placeholder="Vos nom et prénom" value="<?php echo e($nomPrenom); ?>">
     					</div>
     					<p style="margin-top: 0px; margin-bottom: 0px;">
     							<a href="index.php?action=DemanderAutorisation" data-role="button" data-mini="true" data-transition="<?php echo $transition; ?>">Choisir un autre utilisateur</a>
@@ -50,6 +51,7 @@
     						<input type="submit" name="btnValiderDemande" id="btnValiderDemande" value="Valider ma demande" data-mini="true">
     					</div>
     				</form>
+</div>
 				<?php 
 				} ?>
 				

@@ -10,11 +10,15 @@
 //  - l'icone de l'application
 //  - la feuille de styles et le framework JQuery Mobile (en fonction de la variable $version réglée dans index.php
 
+
+// fonctions d'affichage communes aux vues (e, icone, avatar…)
+include_once ('vues/outils_vue.php');
 ?>
 
 		<title><?php echo $TITRE_APPLI; ?></title> 
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1">
+		<meta name="theme-color" content="#182233">
 
 		<!-- favicon -->
 		<link rel="shortcut icon" type="image/x-icon" href="./images/favicon.ico" />
@@ -47,3 +51,6 @@ if ($version == "1.4.5" ) { ?>
 		<script src="http://code.jquery.com/jquery-1.11.1.min.js"></script>
 		<script src="http://code.jquery.com/mobile/1.4.5/jquery.mobile-1.4.5.min.js"></script>
 <?php }; ?>
+
+		<!-- feuille de style de l'application, chargée après celle de jQuery Mobile pour la remplacer -->
+		<link rel="stylesheet" href="./styles/pisteur.css">

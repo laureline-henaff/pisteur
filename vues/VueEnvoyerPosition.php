@@ -99,8 +99,9 @@
 			</div>
 			
 			<div data-role="content">
-				<h4 style="text-align: center; margin-top: 0px; margin-bottom: 0px;">Envoyer ma position</h4>
+				<h2 class="titre-page">Envoyer ma position</h2>
 
+				<div class="carte-blanche">
 				<form name="frmEnvoyerPosition" id="frmEnvoyerPosition" action="index.php?action=EnvoyerPosition" method="post" data-ajax="false">
 					<div data-role="fieldcontain" class="ui-hide-label">
 						<p>Prochaine géolocalisation dans <b><span id="dureeRestante"></span></b> secondes</p>					
@@ -108,13 +109,13 @@
 					
 					<div data-role="fieldcontain" class="ui-hide-label">
 						<label for="txtLatitude">Latitude :</label>
-						<input type="text" name="txtLatitude" id="txtLatitude" readonly data-mini="true" placeholder="Latitude" value="<?php echo $latitude; ?>">
+						<input type="text" name="txtLatitude" id="txtLatitude" readonly data-mini="true" placeholder="Latitude" value="<?php echo e($latitude); ?>">
 
 						<label for="txtLongitude">Longitude :</label>
-						<input type="text" name="txtLongitude" id="txtLongitude" readonly="readonly" data-mini="true" placeholder="Longitude" value="<?php echo $longitude; ?>">
+						<input type="text" name="txtLongitude" id="txtLongitude" readonly="readonly" data-mini="true" placeholder="Longitude" value="<?php echo e($longitude); ?>">
 						
 						<label for="txtAltitude">Altitude :</label>
-						<input type="text" name="txtAltitude" id="txtAltitude" readonly="readonly" data-mini="true" placeholder="Altitude" value="<?php echo $altitude; ?>">
+						<input type="text" name="txtAltitude" id="txtAltitude" readonly="readonly" data-mini="true" placeholder="Altitude" value="<?php echo e($altitude); ?>">
 
 						<p><b>Conseil :</b> Pour diminuer la consommation d'énergie, pensez à baisser la luminosité de l'écran.</p>
 						
@@ -126,6 +127,7 @@
 						<input type="button" name="btnArreter" id="btnArreter" value="Arrêter l'enregistrement" data-mini="true">
 					</div>
 				</form>
+</div>
 				
 			</div>
 			

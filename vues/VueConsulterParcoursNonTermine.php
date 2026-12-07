@@ -153,23 +153,26 @@
 			</div>
 			
 			<div data-role="content">
-				<h4 style="text-align: center; margin-top: 0px; margin-bottom: 0px;">Consulter un parcours de <?php echo $pseudoUtilisateur; ?></h4>
-				<p>Parcours terminé : <b><?php if ($laTrace->getTerminee() == true) echo "oui"; else echo "non"; ?></b><br>
-				Début le <b><?php echo $dateDebut; ?></b> à <b><?php echo $heureDebut; ?></b><br>
-				Dernière localisation : <b><?php echo $heureDernierPoint; ?></b> (depuis <?php echo $tempsEcoule; ?>)<br>
-				Distance (km): <b><?php echo number_format($laTrace->getDistanceTotale(), 1); ?></b><br>
-				Durée totale (h:mn:sec) : <b><?php echo $laTrace->getDureeTotale(); ?></b><br>
-				Vitesse moyenne (km/h) : <b><?php echo number_format($laTrace->getVitesseMoyenne(), 1); ?></b></p>
-				
+				<h2 class="titre-page">Parcours de <?php echo e($pseudoUtilisateur); ?></h2>
+				<div class="etat">
+					<?php if ($laTrace->getTerminee() == true) echo '<span class="pastille pastille-ok">Parcours terminé</span>'; else echo '<span class="pastille pastille-direct">En cours</span>'; ?>
+					<span class="pastille"><?php echo icone('calendrier') . e($dateDebut); ?></span>
+				</div>
+				<div class="stats">
+					<?php afficherStat('horloge', 'Début', $heureDebut); ?>
+					<?php afficherStat('cible', 'Dernière position', $heureDernierPoint); ?>
+					<?php afficherStat('distance', 'Distance', nombreFR($laTrace->getDistanceTotale(), 1), 'km'); ?>
+					<?php afficherStat('horloge', 'Durée', $laTrace->getDureeTotale()); ?>
+					<?php afficherStat('vitesse', 'Vitesse moyenne', nombreFR($laTrace->getVitesseMoyenne(), 1), 'km/h'); ?>
+					<?php afficherStat('info', 'Mis à jour', 'il y a ' . $tempsEcoule); ?>
+				</div>
 				<?php if ($laTrace->getNombrePoints() > 0)
 				{ ?>
-    				<p><b>Dernière position connue :</b><br>
-    				Latitude : <b><?php echo $latitude; ?></b>&nbsp;&nbsp;
-    				Longitude : <b><?php echo $longitude; ?></b></p>
+					<div class="note"><?php echo icone('cible'); ?><p>Dernière position connue : <b><?php echo e($latitude); ?></b>, <b><?php echo e($longitude); ?></b></p></div>
 				<?php 
 				} ?>
 				
-				<div id="divCarte" style="margin: 0px auto 15px auto; width:300px; height: 300px" role="main" class="ui-content">
+				<div id="divCarte" class="carte-parcours">
 					Veuillez attendre le chargement de la page...
 				</div>
     				
@@ -184,7 +187,7 @@
 							
 				<p style="margin-top: 0px; margin-bottom: 0px;">
 					<a href="index.php?action=ChoisirParcoursAConsulter&pseudoUtilisateur=<?php echo $pseudoUtilisateur; ?>&time=<?php echo time(); ?>" 
-					data-role="button" data-mini="true" data-transition="<?php echo $transition; ?>">Autre parcours de <?php echo $pseudoUtilisateur; ?></a>
+					data-role="button" data-mini="true" data-transition="<?php echo $transition; ?>">Autre parcours de <?php echo e($pseudoUtilisateur); ?></a>
 				</p>
 			</div>
 			

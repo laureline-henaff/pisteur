@@ -15,16 +15,13 @@
 				<?php } ?>
 			</div>
 			<div data-role="content">
-				<p style="text-align: center;">
 				<?php if ($typeMessage == 'avertissement') { ?>
-					<img src="images/avertissement.png" class="image" />
+					<div class="message-icone message-icone-alerte"><?php echo icone('alerte'); ?></div>
 				<?php } ?>
-				
 				<?php if ($typeMessage == 'information') { ?>
-					<img src="images/information.png" class="image" />
+					<div class="message-icone"><?php echo icone('info'); ?></div>
 				<?php } ?>
-				</p>
-				<p style="text-align: center;"><?php echo $message; ?></p>
+				<p class="message-texte"><?php echo $message; ?></p>
 			</div>
 			<div data-role="footer" class="ui-bar" data-theme="<?php echo $themeFooter; ?>">
 				<a href="#page_principale" data-transition="<?php echo $transition; ?>">Fermer</a>

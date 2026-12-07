@@ -129,23 +129,27 @@
 			</div>
 			
 			<div data-role="content">
-				<h4 style="text-align: center; margin-top: 0px; margin-bottom: 0px;">Consulter un parcours de <?php echo $pseudoUtilisateur; ?></h4>
-				<p>Parcours terminé : <b><?php if ($laTrace->getTerminee() == true) echo "oui"; else echo "non"; ?></b><br>
-				Début le <b><?php echo $dateDebut; ?></b> à <b><?php echo $heureDebut; ?></b><br>				
-				Fin le <b><?php echo $dateFin; ?></b> à <b><?php echo $heureFin; ?></b><br>
-				Distance (km): <b><?php echo number_format($laTrace->getDistanceTotale(), 1); ?></b><br>
-				Dénivelé positif (m) : <b><?php echo number_format($laTrace->getDenivelePositif(), 0); ?></b><br>
-				Dénivelé négatif (m) : <b><?php echo number_format($laTrace->getDeniveleNegatif(), 0); ?></b><br>
-				Durée totale (h:mn:sec) : <b><?php echo $laTrace->getDureeTotale(); ?></b><br>
-				Vitesse moyenne (km/h) : <b><?php echo number_format($laTrace->getVitesseMoyenne(), 1); ?></b></p>
+				<h2 class="titre-page">Parcours de <?php echo e($pseudoUtilisateur); ?></h2>
+				<div class="etat">
+					<?php if ($laTrace->getTerminee() == true) echo '<span class="pastille pastille-ok">Parcours terminé</span>'; else echo '<span class="pastille pastille-direct">En cours</span>'; ?>
+					<span class="pastille"><?php echo icone('calendrier') . e($dateDebut); ?></span>
+				</div>
+				<div class="stats">
+					<?php afficherStat('horloge', 'Début', $heureDebut); ?>
+					<?php afficherStat('drapeau', 'Fin', $heureFin); ?>
+					<?php afficherStat('distance', 'Distance', nombreFR($laTrace->getDistanceTotale(), 1), 'km'); ?>
+					<?php afficherStat('horloge', 'Durée', $laTrace->getDureeTotale()); ?>
+					<?php afficherStat('vitesse', 'Vitesse moyenne', nombreFR($laTrace->getVitesseMoyenne(), 1), 'km/h'); ?>
+					<?php afficherStat('montee', 'Dénivelé', '+' . nombreFR($laTrace->getDenivelePositif(), 0) . ' / -' . nombreFR($laTrace->getDeniveleNegatif(), 0), 'm'); ?>
+				</div>
 				
-				<div id="divCarte" style="margin: 0px auto 15px auto; width:300px; height: 300px" role="main" class="ui-content">
+				<div id="divCarte" class="carte-parcours">
 					Veuillez attendre le chargement de la page...
 				</div>
 							
 				<p style="margin-top: 0px; margin-bottom: 0px;">
 					<a href="index.php?action=ChoisirParcoursAConsulter&pseudoUtilisateur=<?php echo $pseudoUtilisateur; ?>&time=<?php echo time(); ?>" 
-					data-role="button" data-mini="true" data-transition="<?php echo $transition; ?>">Autre parcours de <?php echo $pseudoUtilisateur; ?></a>
+					data-role="button" data-mini="true" data-transition="<?php echo $transition; ?>">Autre parcours de <?php echo e($pseudoUtilisateur); ?></a>
 				</p>
 			</div>
 			
