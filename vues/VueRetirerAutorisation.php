@@ -29,15 +29,16 @@
 			</div>
 			
 			<div data-role="content">
-				<h4 style="text-align: center; margin-top: 0px; margin-bottom: 0px;">Retirer une autorisation</h4>
+				<h2 class="titre-page">Retirer une autorisation</h2>
 				<?php if ($typeMessage != 'information')    // si la suppression vient de se faire, ne pas afficher le formulaire
 				{ ?>
-    				<p>Vous souhaitez retirer à <b><?php echo $pseudoARetirer; ?></b> l'autorisation de consulter vos parcours.</p>
+    				<p>Vous souhaitez retirer à <b><?php echo e($pseudoDestinataire); ?></b> l'autorisation de consulter vos parcours.</p>
     				<p>Si vous souhaitez qu'il soit averti par courriel, vous pouvez saisir un message (en cas d'absence de message, aucun courriel ne sera envoyé).</p>
-    				<form action="index.php?action=RetirerAutorisation&pseudoARetirer=<?php echo $pseudoARetirer; ?>" method="post" data-ajax="false">
+    				<div class="carte-blanche">
+    				<form action="index.php?action=RetirerAutorisation&pseudoARetirer=<?php echo e(urlencode($pseudoDestinataire)); ?>" method="post" data-ajax="false">
     					<div data-role="fieldcontain" class="ui-hide-label">
     						<label for="txtTexteMessage">Message :</label>
-    						<textarea rows="10" name="txtTexteMessage" id="txtTexteMessage" placeholder="Votre message"><?php echo $texteMessage; ?></textarea>
+    						<textarea rows="10" name="txtTexteMessage" id="txtTexteMessage" placeholder="Votre message"><?php echo e($texteMessage); ?></textarea>
     					</div>
 
     					<div data-role="fieldcontain">
@@ -47,9 +48,10 @@
         					<p style="margin-top: 0px; margin-bottom: 0px;">
         						<a href="index.php?action=ChoisirUtilisateurPourRetirerAutorisation" data-role="button" data-mini="true" data-transition="<?php echo $transition; ?>">Choisir un autre utilisateur</a>
         					</p>
-    						<input type="submit" name="btnRetirerAutorisation" id="btnRetirerAutorisation" data-mini="true" value="Retirer l'autorisation" data-mini="true">
+    						<input type="submit" name="btnRetirerAutorisation" id="btnRetirerAutorisation" data-wrapper-class="bouton-danger" data-mini="true" value="Retirer l'autorisation" data-mini="true">
     					</div>
     				</form>
+</div>
     				<?php 
 				} ?>
 			</div>

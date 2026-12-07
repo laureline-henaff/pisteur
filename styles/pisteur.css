@@ -1,0 +1,596 @@
+/*
+ * pisteur - feuille de style de l'application
+ * Elle est chargée après celle de jQuery Mobile (voir vues/head.php) et remplace son thème "a"
+ * par un affichage plus moderne. Les !important sont nécessaires pour passer devant les
+ * sélecteurs très précis du thème de jQuery Mobile.
+ */
+
+/* ---------- Couleurs et mesures ---------- */
+:root {
+  --accent: #ea6a1a;
+  --accent-dark: #c2520c;
+  --accent-soft: #ffeadb;
+  --nuit: #182233;
+  --nuit-2: #26344d;
+  --bg: #f4f6fa;
+  --surface: #ffffff;
+  --ink: #1d2433;
+  --muted: #687086;
+  --line: #e4e7ef;
+  --ok: #1f9d63;
+  --ok-soft: #dcf4e8;
+  --danger: #d6455d;
+  --danger-soft: #fdecef;
+  --radius: 16px;
+  --shadow: 0 1px 2px rgba(20, 24, 40, .05), 0 8px 24px rgba(20, 24, 40, .07);
+  --police: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+/* ---------- Base ---------- */
+html, body { background: var(--bg) !important; }
+body, input, select, textarea, button, .ui-btn {
+  font-family: var(--police) !important;
+}
+.ui-page, .ui-page *, .ui-dialog, .ui-dialog * { text-shadow: none !important; }
+
+.ui-overlay-a,
+.ui-page-theme-a,
+.ui-page-theme-a .ui-panel-wrapper,
+.ui-mobile .ui-page {
+  background: var(--bg) !important;
+  color: var(--ink) !important;
+}
+.ui-page {
+  background:
+    radial-gradient(900px 360px at 0% 0%, var(--accent-soft), transparent 70%),
+    radial-gradient(700px 300px at 100% 10%, #e3ecfb, transparent 70%),
+    var(--bg) !important;
+}
+
+.ui-page-theme-a a, html .ui-bar-a a, html .ui-body-a a { color: var(--accent-dark) !important; font-weight: 600; }
+
+/* contenu centré et limité en largeur sur grand écran */
+.ui-content {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 1.25rem 1rem 5.5rem !important;
+}
+
+/* ---------- Barre du haut ---------- */
+.ui-header.ui-bar-a,
+.ui-header.ui-bar-inherit,
+.ui-header {
+  background: linear-gradient(135deg, var(--nuit), var(--nuit-2)) !important;
+  border: 0 !important;
+  box-shadow: 0 6px 18px rgba(24, 34, 51, .18);
+  color: #fff !important;
+}
+.ui-header .ui-title {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: .55rem;
+  margin: 0 30% !important;
+  padding: .85em 0 !important;
+  font-size: 1.2rem !important;
+  font-weight: 800 !important;
+  letter-spacing: -.01em;
+  color: #fff !important;
+  overflow: visible !important;
+}
+/* pictogramme de l'application devant le titre */
+.ui-header .ui-title::before {
+  content: '';
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='6' cy='19' r='2.2'/%3E%3Cpath d='M18 3.5a3.5 3.5 0 0 0-3.5 3.5c0 2.6 3.5 6 3.5 6s3.5-3.4 3.5-6A3.5 3.5 0 0 0 18 3.5z'/%3E%3Cpath d='M8.3 19H15a3 3 0 0 0 0-6H9'/%3E%3C/svg%3E") center / 18px no-repeat,
+    linear-gradient(135deg, #ff8a3d, var(--accent-dark));
+  box-shadow: 0 4px 12px rgba(234, 106, 26, .45);
+}
+/* boutons de la barre du haut (Retour menu, Déconnexion…) */
+.ui-header .ui-btn {
+  top: 50% !important;
+  transform: translateY(-50%);
+  margin: 0 !important;
+  padding: .5em .9em !important;
+  font-size: .85rem !important;
+  font-weight: 600 !important;
+  color: #fff !important;
+  background: rgba(255, 255, 255, .12) !important;
+  border: 1px solid rgba(255, 255, 255, .18) !important;
+  border-radius: 999px !important;
+  box-shadow: none !important;
+}
+.ui-header .ui-btn:hover { background: rgba(255, 255, 255, .22) !important; }
+.ui-header .ui-btn-left { left: .7em !important; }
+.ui-header .ui-btn-right { right: .7em !important; }
+
+/* ---------- Pied de page ---------- */
+.ui-footer.ui-bar-a,
+.ui-footer.ui-bar-inherit,
+.ui-footer {
+  background: rgba(255, 255, 255, .88) !important;
+  backdrop-filter: saturate(160%) blur(10px);
+  -webkit-backdrop-filter: saturate(160%) blur(10px);
+  border: 0 !important;
+  border-top: 1px solid var(--line) !important;
+  color: var(--muted) !important;
+}
+.ui-footer .ui-title {
+  margin: 0 auto !important;
+  padding: .7em 0 !important;
+  font-size: .8rem !important;
+  font-weight: 600 !important;
+  letter-spacing: .02em;
+  color: var(--muted) !important;
+}
+
+/* ---------- Titres des pages ---------- */
+.titre-page {
+  margin: .25rem 0 .2rem !important;
+  font-size: 1.55rem;
+  font-weight: 800;
+  letter-spacing: -.02em;
+  line-height: 1.2;
+  color: var(--ink);
+}
+.sous-titre {
+  margin: 0 0 1rem !important;
+  color: var(--muted);
+  font-size: .98rem;
+}
+.resume {
+  display: inline-block;
+  margin: 0 0 1rem !important;
+  padding: .3rem .8rem;
+  border-radius: 999px;
+  font-size: .85rem;
+  font-weight: 600;
+  color: var(--accent-dark);
+  background: var(--accent-soft);
+}
+.resume:empty { display: none; }
+.ui-content p { line-height: 1.55; }
+
+/* ---------- Boutons ---------- */
+.ui-content .ui-btn,
+.ui-content input[type=submit],
+.ui-content input[type=button] {
+  border-radius: 12px !important;
+  font-weight: 700 !important;
+  font-size: .95rem !important;
+  padding: .85em 1.2em !important;
+  transition: background .15s, border-color .15s, box-shadow .15s;
+}
+/* bouton secondaire (liens data-role="button") */
+.ui-content a.ui-btn,
+.ui-page-theme-a .ui-content a.ui-btn {
+  color: var(--ink) !important;
+  background: var(--surface) !important;
+  border: 1px solid var(--line) !important;
+  box-shadow: 0 1px 2px rgba(20, 24, 40, .04) !important;
+}
+.ui-content a.ui-btn:hover { border-color: #cfd3e0 !important; background: #fafbfd !important; }
+/* bouton principal (validation des formulaires) */
+.ui-content .ui-btn.ui-input-btn,
+.ui-page-theme-a .ui-content .ui-btn.ui-input-btn {
+  color: #fff !important;
+  background: linear-gradient(135deg, #f07a2c, var(--accent-dark)) !important;
+  border: 0 !important;
+  box-shadow: 0 8px 18px rgba(234, 106, 26, .28) !important;
+}
+.ui-content .ui-btn.ui-input-btn:hover { filter: brightness(1.05); }
+.ui-content .ui-btn.ui-state-disabled { opacity: .45 !important; box-shadow: none !important; }
+.ui-content .ui-btn.ui-input-btn.bouton-danger,
+.ui-page-theme-a .ui-content .ui-btn.ui-input-btn.bouton-danger {
+  background: linear-gradient(135deg, #e35a70, #b8334a) !important;
+  box-shadow: 0 8px 18px rgba(214, 69, 93, .25) !important;
+}
+
+/* ---------- Champs de saisie ---------- */
+.ui-content .ui-input-text,
+.ui-content .ui-input-search {
+  margin: .35em 0 .9em !important;
+  border-radius: 12px !important;
+  border: 1px solid #d9dce7 !important;
+  background: #fff !important;
+  box-shadow: none !important;
+  transition: border-color .15s, box-shadow .15s;
+}
+.ui-content .ui-input-text input,
+.ui-content .ui-input-text textarea,
+.ui-content textarea.ui-input-text {
+  min-height: 2.9em;
+  padding: .7em .9em !important;
+  font-size: 1rem !important;
+  color: var(--ink) !important;
+}
+.ui-content textarea.ui-input-text { padding: .8em .9em !important; line-height: 1.5; }
+.ui-content .ui-input-text.ui-focus,
+.ui-content textarea.ui-input-text.ui-focus {
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 0 4px var(--accent-soft) !important;
+}
+.ui-content .ui-input-text input[readonly] { color: var(--muted) !important; background: #f6f7fb; border-radius: 12px; }
+.ui-content label,
+.ui-content legend {
+  font-size: .85rem !important;
+  font-weight: 700 !important;
+  color: var(--muted) !important;
+}
+.ui-content .ui-field-contain,
+.ui-content .ui-fieldcontain {
+  border: 0 !important;
+  padding: 0 !important;
+  margin: 0 0 .6em !important;
+}
+
+/* cases à cocher et boutons radio */
+.ui-content .ui-checkbox .ui-btn,
+.ui-content .ui-radio .ui-btn {
+  font-weight: 600 !important;
+  font-size: .92rem !important;
+  color: var(--ink) !important;
+  background: var(--surface) !important;
+  border-color: var(--line) !important;
+  box-shadow: none !important;
+  white-space: normal !important;
+  padding: .85em 1em .85em 2.9em !important;
+  text-align: left !important;
+}
+.ui-content .ui-checkbox .ui-btn::after,
+.ui-content .ui-radio .ui-btn::after { left: .9em !important; }
+.ui-content .ui-checkbox-on.ui-btn,
+.ui-content .ui-radio-on.ui-btn {
+  background: var(--accent-soft) !important;
+  border-color: #f6c7a3 !important;
+}
+.ui-content .ui-checkbox-on::after,
+.ui-content .ui-radio-on::after {
+  background-color: var(--accent) !important;
+  border-color: var(--accent) !important;
+}
+.ui-content .ui-controlgroup-vertical .ui-controlgroup-controls .ui-btn { border-radius: 0 !important; }
+.ui-content .ui-controlgroup-vertical .ui-controlgroup-controls .ui-first-child .ui-btn,
+.ui-content .ui-controlgroup-vertical .ui-controlgroup-controls .ui-radio:first-child .ui-btn { border-radius: 12px 12px 0 0 !important; }
+.ui-content .ui-controlgroup-vertical .ui-controlgroup-controls .ui-last-child .ui-btn,
+.ui-content .ui-controlgroup-vertical .ui-controlgroup-controls .ui-radio:last-child .ui-btn { border-radius: 0 0 12px 12px !important; }
+.ui-content .ui-controlgroup-controls { border-radius: 12px; box-shadow: none !important; }
+
+/* ---------- Cartes (formulaires, panneaux) ---------- */
+.carte-blanche {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1.25rem 1.25rem .6rem;
+  margin-bottom: 1rem;
+}
+.carte-blanche > :first-child { margin-top: 0; }
+
+.note {
+  display: flex;
+  gap: .7rem;
+  align-items: flex-start;
+  padding: .85rem 1rem;
+  border-radius: 12px;
+  background: #eef3fd;
+  color: #2c4a80;
+  font-size: .92rem;
+  margin: 0 0 1rem;
+}
+.note svg { flex: none; width: 20px; height: 20px; margin-top: .1rem; }
+.note p { margin: 0; }
+.note p + p { margin-top: .4rem; }
+.note-alerte { background: #fff4e5; color: #8a4b07; }
+
+/* ---------- Listes (utilisateurs, parcours, menu) ---------- */
+.ui-content .ui-listview {
+  margin: 0 0 1rem !important;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+}
+.ui-content .ui-listview > li,
+.ui-content .ui-listview > li > .ui-btn {
+  border-color: var(--line) !important;
+}
+.ui-content .ui-listview > li > a.ui-btn,
+.ui-content .ui-listview > li.ui-li-static {
+  display: flex !important;
+  align-items: center;
+  gap: .85rem;
+  padding: .9em 3em .9em 1.1em !important;
+  background: var(--surface) !important;
+  color: var(--ink) !important;
+  font-weight: 600 !important;
+  white-space: normal !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  transition: background .12s;
+}
+.ui-content .ui-listview > li > a.ui-btn:not(.ui-btn-icon-right) { padding-right: 1.1em !important; }
+.ui-content .ui-listview > li > a.ui-btn:hover { background: #fbf7f4 !important; }
+.ui-content .ui-listview > li > a.ui-btn[href="#"] { cursor: default; }
+/* flèche à droite */
+.ui-content .ui-listview .ui-btn-icon-right::after {
+  background-color: var(--accent-soft) !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c2520c' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 6 6 6-6 6'/%3E%3C/svg%3E") !important;
+  background-size: 14px !important;
+  width: 26px !important;
+  height: 26px !important;
+  margin-top: -13px !important;
+  right: .9em !important;
+  border-radius: 50%;
+}
+.ui-content .ui-listview > li h5,
+.ui-content .ui-listview > li h3 { margin: 0 !important; font-size: 1rem !important; font-weight: 700 !important; overflow: visible !important; white-space: normal !important; }
+.ui-content .ui-listview > li p { margin: .2rem 0 0 !important; font-size: .85rem !important; color: var(--muted) !important; font-weight: 500 !important; overflow: visible !important; white-space: normal !important; }
+.ui-content .ui-listview > li .ui-li-aside { position: static !important; width: auto !important; margin: 0 !important; }
+
+.ligne-corps { flex: 1; min-width: 0; }
+.ligne-titre { display: block; font-weight: 700; font-size: 1rem; color: var(--ink); }
+.ligne-infos { display: flex; flex-wrap: wrap; gap: .35rem .9rem; margin-top: .3rem; font-size: .83rem; font-weight: 500; color: var(--muted); }
+.ligne-infos span { display: inline-flex; align-items: center; gap: .3rem; white-space: nowrap; }
+.ligne-infos .pastille { white-space: nowrap; }
+.ligne-infos svg { width: 14px; height: 14px; }
+
+.avatar {
+  flex: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--accent-dark);
+  background: var(--accent-soft);
+}
+.avatar-moi { color: #fff; background: linear-gradient(135deg, #ff8a3d, var(--accent-dark)); }
+
+.pastille {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
+  padding: .25rem .65rem;
+  border-radius: 999px;
+  font-size: .78rem;
+  font-weight: 700;
+  color: var(--muted);
+  background: #eef0f6;
+  white-space: nowrap;
+}
+.pastille svg { width: 13px; height: 13px; }
+.pastille-ok { color: var(--ok); background: var(--ok-soft); }
+.pastille-direct { color: #fff; background: var(--danger); }
+.pastille-direct::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #fff;
+  animation: clignote 1.2s infinite;
+}
+@keyframes clignote { 50% { opacity: .25; } }
+
+/* pictogramme d'une ligne de parcours */
+.vignette {
+  flex: none;
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  color: var(--accent-dark);
+  background: var(--accent-soft);
+}
+.vignette svg { width: 22px; height: 22px; }
+
+/* ---------- Menu ---------- */
+.bonjour {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: .25rem 0 1.25rem;
+}
+.bonjour .avatar { width: 54px; height: 54px; font-size: 1.3rem; }
+.bonjour .titre-page { margin: 0 !important; }
+.bonjour .sous-titre { margin: .1rem 0 0 !important; }
+
+.ui-content .ui-listview > li.ui-li-divider {
+  padding: .9em 1.1em .45em !important;
+  font-size: .72rem !important;
+  font-weight: 800 !important;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--muted) !important;
+  background: #f8f9fc !important;
+  border-color: var(--line) !important;
+}
+.icone-menu {
+  flex: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  color: var(--accent-dark);
+  background: var(--accent-soft);
+}
+.icone-menu svg { width: 20px; height: 20px; }
+.icone-menu-admin { color: #3655a3; background: #e3ebfb; }
+.icone-menu-danger { color: var(--danger); background: var(--danger-soft); }
+
+/* ---------- Statistiques d'un parcours ---------- */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: .7rem;
+  margin: 0 0 1rem;
+}
+.stat {
+  padding: .9rem 1rem;
+  border-radius: 14px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: 0 1px 2px rgba(20, 24, 40, .04);
+}
+.stat-libelle {
+  display: flex;
+  align-items: center;
+  gap: .35rem;
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.stat-libelle svg { width: 14px; height: 14px; color: var(--accent); }
+.stat-valeur { margin-top: .2rem; font-size: 1.35rem; font-weight: 800; letter-spacing: -.02em; color: var(--ink); }
+.stat-valeur small { font-size: .8rem; font-weight: 600; color: var(--muted); }
+.stat-large { grid-column: 1 / -1; }
+.stat-large .stat-valeur { font-size: 1.05rem; }
+
+.etat {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  flex-wrap: wrap;
+  margin: 0 0 1rem;
+}
+
+/* carte Google Maps */
+.carte-parcours {
+  width: 100% !important;
+  height: 360px !important;
+  margin: 0 0 1rem !important;
+  padding: 0 !important;
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  background: #e8ecf3;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  font-size: .9rem;
+}
+
+/* ---------- Page de connexion ---------- */
+.accueil {
+  text-align: center;
+  padding: .75rem 0 1.25rem;
+}
+.accueil-logo {
+  width: 68px;
+  height: 68px;
+  margin: 0 auto .75rem;
+  border-radius: 20px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  background: linear-gradient(135deg, #ff8a3d, var(--accent-dark));
+  box-shadow: 0 12px 26px rgba(234, 106, 26, .35);
+}
+.accueil-logo svg { width: 36px; height: 36px; }
+.accueil h1 { margin: 0; font-size: 2.2rem; font-weight: 800; letter-spacing: -.03em; }
+.accueil p { margin: .3rem auto 0; max-width: 420px; color: var(--muted); }
+.atouts { display: flex; flex-wrap: wrap; justify-content: center; gap: .45rem; margin-top: .9rem; }
+
+/* panneaux dépliables */
+.ui-content .ui-collapsible-set,
+.ui-content .ui-collapsible-set .ui-collapsible { box-shadow: none !important; }
+.ui-content .ui-collapsible-set {
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow) !important;
+  background: var(--surface);
+}
+.ui-content .ui-collapsible-heading .ui-btn {
+  padding: 1em 1.1em 1em 3.1em !important;
+  font-size: 1rem !important;
+  font-weight: 700 !important;
+  color: var(--ink) !important;
+  background: var(--surface) !important;
+  border-color: var(--line) !important;
+  border-radius: 0 !important;
+}
+.ui-content .ui-collapsible-heading .ui-btn::after {
+  background-color: var(--accent-soft) !important;
+  left: .9em !important;
+}
+.ui-content .ui-collapsible-heading .ui-icon-minus::after {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c2520c' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M6 12h12'/%3E%3C/svg%3E") !important;
+  background-size: 14px !important;
+}
+.ui-content .ui-collapsible-heading .ui-icon-plus::after {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c2520c' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M6 12h12M12 6v12'/%3E%3C/svg%3E") !important;
+  background-size: 14px !important;
+}
+.ui-content .ui-collapsible-content {
+  padding: .4em 1.25em 1.1em !important;
+  background: #fcfcfe !important;
+  border-color: var(--line) !important;
+  color: var(--ink) !important;
+}
+.ui-content .ui-collapsible-content ul { padding-left: 1.2em; color: var(--muted); }
+.ui-content .ui-collapsible-content li { margin: .25em 0; }
+
+/* ---------- Boîte de message (information / avertissement) ---------- */
+.ui-dialog .ui-dialog-contain {
+  max-width: 420px !important;
+  margin-top: 12vh !important;
+  border-radius: 20px !important;
+  overflow: hidden;
+  border: 0 !important;
+  box-shadow: 0 24px 60px rgba(20, 24, 40, .28) !important;
+}
+.ui-dialog .ui-header,
+.ui-dialog .ui-footer { position: relative !important; }
+.ui-dialog .ui-header .ui-title::before { display: none; }
+.ui-dialog .ui-header .ui-title { margin: 0 15% !important; font-size: 1.05rem !important; }
+.ui-dialog .ui-header.ui-bar-b { background: linear-gradient(135deg, #c5384f, #9e2337) !important; }
+.ui-dialog .ui-content { padding: 1.25rem 1.25rem .5rem !important; background: #fff !important; text-align: center; }
+.ui-dialog .ui-footer { background: #fff !important; border-top: 1px solid var(--line) !important; padding: .6rem; text-align: center; }
+.ui-dialog .ui-footer .ui-btn {
+  float: none !important;
+  display: block !important;
+  margin: 0 !important;
+  padding: .8em !important;
+  border-radius: 12px !important;
+  font-weight: 700 !important;
+  color: #fff !important;
+  background: var(--nuit) !important;
+  border: 0 !important;
+}
+.message-icone {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto .5rem;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #3655a3;
+  background: #e3ebfb;
+}
+.message-icone svg { width: 28px; height: 28px; }
+.message-icone-alerte { color: var(--danger); background: var(--danger-soft); }
+.message-texte { font-size: 1rem; font-weight: 600; color: var(--ink); }
+
+/* ---------- Petits écrans ---------- */
+@media (max-width: 480px) {
+  .ui-header .ui-title { margin: 0 28% 0 32% !important; font-size: 1.05rem !important; }
+  .ui-header .ui-title::before { width: 26px; height: 26px; background-size: 15px, auto; }
+  .ui-header .ui-btn { font-size: .78rem !important; padding: .45em .75em !important; }
+  .titre-page { font-size: 1.35rem; }
+  .stats { grid-template-columns: 1fr 1fr; }
+  .carte-parcours { height: 300px !important; }
+}

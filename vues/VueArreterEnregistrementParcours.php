@@ -19,16 +19,16 @@
 			</div>
 			
 			<div data-role="content">
-				<h4 style="text-align: center; margin-top: 0px; margin-bottom: 0px;">Fin de parcours</h4>
-				<p>Parcours terminé : <b>oui</b><br>
-				Date et heure début : <b><?php echo $laTrace->getDateHeureDebut(); ?></b><p>
-				
-				<p>Date et heure fin : <b><?php echo $laTrace->getDateHeureFin(); ?></b><br>
-				Distance (km): <b><?php echo number_format($laTrace->getDistanceTotale(), 1); ?></b><br>
-				Dénivelé positif (m) : <b><?php echo number_format($laTrace->getDenivelePositif(), 0); ?></b><br>
-				Dénivelé négatif (m) : <b><?php echo number_format($laTrace->getDeniveleNegatif(), 0); ?></b><br>
-				Durée totale (h:mn:sec) : <b><?php echo $laTrace->getDureeTotale(); ?></b><br>
-				Vitesse moyenne (km/h) : <b><?php echo number_format($laTrace->getVitesseMoyenne(), 1); ?></b></p>
+				<h2 class="titre-page">Fin de parcours</h2>
+				<div class="etat"><span class="pastille pastille-ok">Parcours terminé, bravo !</span></div>
+				<div class="stats">
+					<?php afficherStat('horloge', 'Début', $laTrace->getDateHeureDebut(), '', true); ?>
+					<?php afficherStat('drapeau', 'Fin', $laTrace->getDateHeureFin(), '', true); ?>
+					<?php afficherStat('distance', 'Distance', nombreFR($laTrace->getDistanceTotale(), 1), 'km'); ?>
+					<?php afficherStat('horloge', 'Durée', $laTrace->getDureeTotale()); ?>
+					<?php afficherStat('vitesse', 'Vitesse moyenne', nombreFR($laTrace->getVitesseMoyenne(), 1), 'km/h'); ?>
+					<?php afficherStat('montee', 'Dénivelé', '+' . nombreFR($laTrace->getDenivelePositif(), 0) . ' / -' . nombreFR($laTrace->getDeniveleNegatif(), 0), 'm'); ?>
+				</div>
 
 			</div>
 			

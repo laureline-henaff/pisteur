@@ -22,7 +22,7 @@ Le projet comprend deux parties :
 
 | Partie | Dossier | Description |
 |---|---|---|
-| Site web mobile | `index.php`, `controleurs/`, `vues/` | Interface en MVC avec jQuery Mobile ; `index.php` aiguille chaque `action` vers son contrôleur. |
+| Site web mobile | `index.php`, `controleurs/`, `vues/`, `styles/` | Interface en MVC avec jQuery Mobile ; `index.php` aiguille chaque `action` vers son contrôleur. L'affichage est personnalisé par `styles/pisteur.css` et les fonctions de `vues/outils_vue.php`. |
 | Services web (API REST) | `api/` | Réponses en **XML** ou en **JSON** (paramètre `lang`), utilisées par l'application Android. |
 | Modèle partagé | `modele/` | Classes métier (`Utilisateur`, `Point`, `PointDeTrace`, `Trace`), accès aux données (`DAO`) et outils. |
 

@@ -18,10 +18,10 @@
 				<a href="index.php?action=Menu" data-transition="<?php echo $transition; ?>">Retour menu</a>
 			</div>
 			<div data-role="content">
-				<h4 style="text-align: center; margin-top: 0px; margin-bottom: 0px;">Consulter un parcours</h4>
-				<h5 style="text-align: center; margin-top: 0px; margin-bottom: 0px;">Choisir le parcours à consulter</h5>
-				<p style="text-align: center;"><?php echo $message; ?></p>
-				<ul data-role="listview" style="margin-top: 5px;">
+				<h2 class="titre-page">Consulter un parcours</h2>
+				<p class="sous-titre">Choisir le parcours à consulter</p>
+				<p class="resume"><?php echo $message; ?></p>
+				<ul data-role="listview">
 				<?php
 				// Avec jQuery Mobile, les utilisateurs sont affichés à l'aide d'une liste <ul>
 				// chaque utilisateur est affiché à l'aide d'un élément de liste <li>
@@ -31,20 +31,7 @@
 				{   $lien = "index.php?action=ConsulterParcours&pseudoUtilisateur=" . $pseudoUtilisateur . "&idTraceAConsulter=" . $uneTrace->getId();
 				    ?>
 					<li><a href="<?php echo $lien; ?>" data-ajax="false" data-transition="<?php echo $transition; ?>">
-					<h5>Date : <?php echo substr($uneTrace->getDateHeureDebut(), 0, 10); ?></h5>
-					<p>Début : <?php echo substr($uneTrace->getDateHeureDebut(), 11, 8); ?>
-					<?php if ($uneTrace->getTerminee() == true) 
-					{?>
-						<br>Fin : <?php echo substr($uneTrace->getDateHeureFin(), 11, 8); ?>
-						<br>Distance : <?php echo number_format($uneTrace->getDistanceTotale(), 1) . " km"; ?></p>
-					<?php
-                    }
-					else
-					{ ?>
-						<br>Distance : <?php echo number_format($uneTrace->getDistanceTotale(), 1) . " km"; ?></p>
-						<h5 class="ui-li-aside">Non terminé</h5>
-					<?php
-				    } ?>						
+					<?php echo contenuLigneParcours($uneTrace); ?>
 					</a></li>
 					<?php
 				} ?>

@@ -113,11 +113,11 @@
 			</div>
 			
 			<div data-role="content">
-				<h4 style="text-align: center; margin-top: 0px; margin-bottom: 0px;">Tester la géolocalisation</h4>
+				<h2 class="titre-page">Tester la géolocalisation</h2>
 				<span id="txtMessage">&nbsp;</span>
 				<br>
 				
-				<div id="divCarte" style="margin: 0px auto 15px auto; width:300px; height: 300px" role="main" class="ui-content">
+				<div id="divCarte" class="carte-parcours">
 					Veuillez attendre le chargement de la page...
 				</div>
 			</div>

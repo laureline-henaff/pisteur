@@ -28,20 +28,22 @@
 				<a href="index.php?action=Connecter" data-ajax="false" data-transition="<?php echo $transition; ?>">Retour accueil</a>
 			</div>
 			<div data-role="content">
-				<h4 style="text-align: center; margin-top: 10px; margin-bottom: 10px;">Demander un nouveau mot de passe</h4>
+				<h2 class="titre-page">Demander un nouveau mot de passe</h2>
 				<?php if ($typeMessage != 'information')    // si l'envoi vient de se faire, ne pas réafficher le formulaire
 				{ ?>
+    				<div class="carte-blanche">
     				<form name="form1" id="form1" action="index.php?action=DemanderMdp" data-ajax="false" method="post" data-transition="<?php echo $transition; ?>">
     					<p>Pour obtenir un nouveau mot de passe, indiquez votre pseudo.</p>
     					<div data-role="fieldcontain" class="ui-hide-label">
     						<label for="txtPseudo">Utilisateur :</label>
-    						<input type="text" name="txtPseudo" id="txtPseudo" data-mini="true" placeholder="Mon pseudo" required value="<?php echo $pseudo; ?>" >
+    						<input type="text" name="txtPseudo" id="txtPseudo" data-mini="true" placeholder="Mon pseudo" required value="<?php echo e($pseudo); ?>" >
     					</div>
     
     					<div data-role="fieldcontain">
     						<input type="submit" name="demanderMdp" id="demanderMdp" value="M'envoyer un nouveau mot de passe">
     					</div>
     				</form>
+</div>
 				<?php 
 				} ?>
 			</div>

@@ -88,19 +88,20 @@
 				<a href="index.php?action=Menu" data-transition="<?php echo $transition; ?>">Retour menu</a>
 			</div>
 			<div data-role="content">
-				<h4 style="text-align: center; margin-top: 10px; margin-bottom: 10px;">Changer de mot de passe</h4>
+				<h2 class="titre-page">Changer de mot de passe</h2>
 				<?php if ($typeMessage != 'information')    // si l'envoi vient de se faire, ne pas réafficher le formulaire
 				{ ?>
+    				<div class="carte-blanche">
     				<form action="index.php?action=ChangerDeMdp" method="post" data-ajax="false">
     					<div data-role="fieldcontain">
     						<label for="txtNouveauMdp">Nouveau mot de passe :</label>
     						<input type="<?php if ($afficherMdp == 'off') echo 'password'; else echo 'text'; ?>" name="txtNouveauMdp" id="txtNouveauMdp" 
-    							placeholder="Mon nouveau mot de passe" required value="<?php echo $nouveauMdp; ?>">
+    							placeholder="Mon nouveau mot de passe" required value="<?php echo e($nouveauMdp); ?>">
     					</div>
     					<div data-role="fieldcontain">
     						<label for="txtConfirmationMdp">Confirmation nouveau mot de passe :</label>
     						<input type="<?php if ($afficherMdp == 'off') echo 'password'; else echo 'text'; ?>" name="txtConfirmationMdp" id="txtConfirmationMdp" 
-    							placeholder="Confirmation de mon nouveau mot de passe" required value="<?php echo $confirmationMdp; ?>">
+    							placeholder="Confirmation de mon nouveau mot de passe" required value="<?php echo e($confirmationMdp); ?>">
     					</div>
     					<div data-role="fieldcontain" data-type="horizontal" class="ui-hide-label">
     						<label for="caseAfficherMdp">Afficher le mot de passe en clair</label>
@@ -110,6 +111,7 @@
     						<input type="submit" name="btnChangerDeMdp" id="btnChangerDeMdp" value="Envoyer les données" data-mini="true">
     					</div>
     				</form>
+</div>
 				<?php 
 				} ?>
 			</div>

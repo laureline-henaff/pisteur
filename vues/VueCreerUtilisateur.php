@@ -29,26 +29,28 @@
 			</div>
 			
 			<div data-role="content">
-				<h4 style="text-align: center; margin-top: 0px; margin-bottom: 0px;">Créer votre compte utilisateur</h4>
+				<h2 class="titre-page">Créer votre compte utilisateur</h2>
 				<?php if ($typeMessage != 'information')    // si la création vient de se faire, ne pas réafficher le formulaire
 				{ ?>
+    				<div class="carte-blanche">
     				<form action="index.php?action=CreerUtilisateur" method="post" data-ajax="false">
     					<div data-role="fieldcontain" class="ui-hide-label">
     						<label for="txtPseudo">Utilisateur :</label>
-    						<input type="text" name="txtPseudo" id="txtPseudo" required placeholder="Choisissez un pseudo (au moins 8 caractères)" value="<?php echo $pseudo; ?>">
+    						<input type="text" name="txtPseudo" id="txtPseudo" required placeholder="Choisissez un pseudo (au moins 8 caractères)" value="<?php echo e($pseudo); ?>">
     					</div>
     					<div data-role="fieldcontain" class="ui-hide-label">
     						<label for="txtAdrMail">Adresse mail :</label>
-    						<input type="email" name="txtAdrMail" id="txtAdrMail" required placeholder="Votre adresse mail (obligatoire)" value="<?php echo $adrMail; ?>">
+    						<input type="email" name="txtAdrMail" id="txtAdrMail" required placeholder="Votre adresse mail (obligatoire)" value="<?php echo e($adrMail); ?>">
     					</div>
     					<div data-role="fieldcontain" class="ui-hide-label">
     						<label for="txtNumTel">N° de téléphone :</label>
-    						<input type="text" name="txtNumTel" id="txtNumTel" required placeholder="Votre n° de téléphone (facultatif)" value="<?php echo $numTel; ?>">
+    						<input type="text" name="txtNumTel" id="txtNumTel" required placeholder="Votre n° de téléphone (facultatif)" value="<?php echo e($numTel); ?>">
     					</div>
     					<div data-role="fieldcontain">
     						<input type="submit" name="btnCrerUtilisateur" id="btnCrerUtilisateur" value="Créer votre compte" data-mini="true">
     					</div>
     				</form>
+</div>
     				<?php 
 				} ?>
 			</div>

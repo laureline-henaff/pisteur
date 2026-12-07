@@ -18,10 +18,10 @@
 				<a href="index.php?action=Menu" data-transition="<?php echo $transition; ?>">Retour menu</a>
 			</div>
 			<div data-role="content">
-				<h4 style="text-align: center; margin-top: 0px; margin-bottom: 0px;">Consulter un parcours</h4>
-				<h5 style="text-align: center; margin-top: 0px; margin-bottom: 0px;">Choisir l'auteur du parcours</h5>
-				<p style="text-align: center;"><?php echo $message; ?></p>
-				<ul data-role="listview" style="margin-top: 5px;">
+				<h2 class="titre-page">Consulter un parcours</h2>
+				<p class="sous-titre">Choisir l'auteur du parcours</p>
+				<p class="resume"><?php echo $message; ?></p>
+				<ul data-role="listview">
 				<?php
 				// Avec jQuery Mobile, les utilisateurs sont affichés à l'aide d'une liste <ul>
 				// chaque utilisateur est affiché à l'aide d'un élément de liste <li>
@@ -30,14 +30,14 @@
 				$lien = "index.php?action=ChoisirParcoursAConsulter&pseudoUtilisateur=" . $pseudo;
 				?>
 				<li><a href="<?php echo $lien; ?>" data-transition="<?php echo $transition; ?>">
-				<h5>Mes propres parcours</h5>
+				<span class="avatar avatar-moi"><?php echo e(initiale($pseudo)); ?></span><span class="ligne-corps"><span class="ligne-titre">Mes propres parcours</span></span>
 				</a></li>
 				<?php
 				foreach ($lesUtilisateurs as $unUtilisateur)
 				{   $lien = "index.php?action=ChoisirParcoursAConsulter&pseudoUtilisateur=" . $unUtilisateur->getPseudo();
 				    ?>
 					<li><a href="<?php echo $lien; ?>" data-transition="<?php echo $transition; ?>">
-					<h5>Les parcours de <?php echo $unUtilisateur->getPseudo(); ?></h5>
+					<?php echo avatar($unUtilisateur->getPseudo()); ?><span class="ligne-corps"><span class="ligne-titre">Les parcours de <?php echo e($unUtilisateur->getPseudo()); ?></span></span>
 					</a></li>
 					<?php
 				} ?>

@@ -29,24 +29,26 @@
 			</div>
 			
 			<div data-role="content">
-				<h4 style="text-align: center; margin-top: 0px; margin-bottom: 0px;">Créer un compte administrateur</h4>
+				<h2 class="titre-page">Créer un compte administrateur</h2>
+				<div class="carte-blanche">
 				<form action="index.php?action=CreerAdministrateur" method="post" data-ajax="false">
 					<div data-role="fieldcontain" class="ui-hide-label">
 						<label for="txtPseudo">Administrateur :</label>
-						<input type="text" name="txtPseudo" id="txtPseudo" required placeholder="Pseudo (au moins 8 caractères)" value="<?php echo $pseudo; ?>">
+						<input type="text" name="txtPseudo" id="txtPseudo" required placeholder="Pseudo (au moins 8 caractères)" value="<?php echo e($pseudo); ?>">
 					</div>
 					<div data-role="fieldcontain" class="ui-hide-label">
 						<label for="txtAdrMail">Adresse mail :</label>
-						<input type="email" name="txtAdrMail" id="txtAdrMail" required placeholder="Adresse mail (obligatoire)" value="<?php echo $adrMail; ?>">
+						<input type="email" name="txtAdrMail" id="txtAdrMail" required placeholder="Adresse mail (obligatoire)" value="<?php echo e($adrMail); ?>">
 					</div>
 					<div data-role="fieldcontain" class="ui-hide-label">
 						<label for="txtNumTel">N° de téléphone :</label>
-						<input type="text" name="txtNumTel" id="txtNumTel" required placeholder="N° de téléphone (facultatif)" value="<?php echo $numTel; ?>">
+						<input type="text" name="txtNumTel" id="txtNumTel" required placeholder="N° de téléphone (facultatif)" value="<?php echo e($numTel); ?>">
 					</div>
 					<div data-role="fieldcontain">
 						<input type="submit" name="btnCreerAdministrateur" id="btnCreerAdministrateur" value="Créer le compte" data-mini="true">
 					</div>
 				</form>
+</div>
 
 				<?php if($debug == true) {
 					// en mise au point, on peut afficher certaines variables dans la page

@@ -79,6 +79,14 @@
 			</div>
 			
 			<div data-role="content">
+				<div class="accueil">
+					<div class="accueil-logo"><?php echo icone('parcours'); ?></div>
+					<h1><?php echo e($TITRE_APPLI); ?></h1>
+					<p>Enregistrez vos parcours sportifs en extérieur et suivez ceux de vos proches, en direct ou une fois terminés.</p>
+					<div class="atouts">
+						<span class="pastille">Course</span><span class="pastille">Randonnée</span><span class="pastille">Vélo</span><span class="pastille">Suivi en direct</span>
+					</div>
+				</div>
 				<div data-role="collapsible-set">
 					<div data-role="collapsible">
 						<h3>Bienvenue sur <?php echo $TITRE_APPLI; ?>...</h3>
@@ -105,11 +113,11 @@
 						<form name="form1" id="form1" action="index.php?action=Connecter" data-ajax="false" method="post" data-transition="<?php echo $transition; ?>">
 							<div data-role="fieldcontain" class="ui-hide-label">
 								<label for="txtPseudo">Utilisateur :</label>
-								<input type="text" name="txtPseudo" id="txtPseudo" data-mini="true" placeholder="Mon pseudo" required value="<?php echo $pseudo; ?>" >
+								<input type="text" name="txtPseudo" id="txtPseudo" data-mini="true" placeholder="Mon pseudo" required value="<?php echo e($pseudo); ?>" >
 		
 								<label for="txtMdp">Mot de passe :</label>
 								<input type="<?php if($afficherMdp == 'on') echo 'text'; else echo 'password'; ?>" name="txtMdp" id="txtMdp" data-mini="true" 
-									required placeholder="Mon mot de passe" value="<?php echo $mdp; ?>" >
+									required placeholder="Mon mot de passe" value="<?php echo e($mdp); ?>" >
 							</div>														
 							<div data-role="fieldcontain" data-type="horizontal" class="ui-hide-label">
 								<label for="caseAfficherMdp">Afficher le mot de passe en clair</label>

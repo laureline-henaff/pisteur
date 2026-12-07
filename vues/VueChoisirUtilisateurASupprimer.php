@@ -18,9 +18,9 @@
 				<a href="index.php?action=Menu" data-transition="<?php echo $transition; ?>">Retour menu</a>
 			</div>
 			<div data-role="content">
-				<h4 style="text-align: center; margin-top: 0px; margin-bottom: 0px;">Supprimer un utilisateur</h4>
-				<p style="text-align: center;"><?php echo $message; ?></p>
-				<ul data-role="listview" style="margin-top: 5px;">
+				<h2 class="titre-page">Supprimer un utilisateur</h2>
+				<p class="resume"><?php echo $message; ?></p>
+				<ul data-role="listview">
 				<?php
 				// Avec jQuery Mobile, les utilisateurs sont affichés à l'aide d'une liste <ul>
 				// chaque utilisateur est affiché à l'aide d'un élément de liste <li>
@@ -31,12 +31,7 @@
 				    $lien = "index.php?action=SupprimerUtilisateur&pseudoUtilisateurASupprimer=" . $unUtilisateur->getPseudo();
 				    ?>
 					<li><a href="<?php echo $lien; ?>" data-transition="<?php echo $transition; ?>">
-					<h5>Pseudo : <?php echo $unUtilisateur->getPseudo(); ?></h5>
-					<p>Email : <?php echo $unUtilisateur->getAdrMail(); ?><br>
-					N° tél : <?php echo $unUtilisateur->getNumTel(); ?><br>
-					Date création : <?php echo $unUtilisateur->getDateCreation(); ?><br>
-					<?php if ($unUtilisateur->getNbTraces() > 0) echo 'Date dernière trace : '. $unUtilisateur->getDateDerniereTrace() . '<br>';?></p>
-					<p class="ui-li-aside"><?php echo $unUtilisateur->getNbTraces(); ?> traces</p>
+					<?php echo contenuLigneUtilisateur($unUtilisateur); ?>
 					</a></li>
 					<?php
 				} ?>

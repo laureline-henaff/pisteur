@@ -18,10 +18,10 @@
 				<a href="index.php?action=Menu" data-transition="<?php echo $transition; ?>">Retour menu</a>
 			</div>
 			<div data-role="content">
-				<h4 style="text-align: center; margin-top: 0px; margin-bottom: 0px;">Retirer une autorisation</h4>
-				<h5 style="text-align: center; margin-top: 0px; margin-bottom: 0px;">Choisir l'utilisateur à retirer</h5>
-				<p style="text-align: center;"><?php echo $message; ?></p>
-				<ul data-role="listview" style="margin-top: 5px;">
+				<h2 class="titre-page">Retirer une autorisation</h2>
+				<p class="sous-titre">Choisir l'utilisateur à retirer</p>
+				<p class="resume"><?php echo $message; ?></p>
+				<ul data-role="listview">
 				<?php
 				// Avec jQuery Mobile, les utilisateurs sont affichés à l'aide d'une liste <ul>
 				// chaque utilisateur est affiché à l'aide d'un élément de liste <li>
@@ -31,7 +31,7 @@
 				{   $lien = "index.php?action=RetirerAutorisation&pseudoARetirer=" . $unUtilisateur->getPseudo();
 				    ?>
 					<li><a href="<?php echo $lien; ?>" data-transition="<?php echo $transition; ?>">
-					<h5><?php echo $unUtilisateur->getPseudo(); ?></h5>
+					<?php echo avatar($unUtilisateur->getPseudo()); ?><span class="ligne-corps"><span class="ligne-titre"><?php echo e($unUtilisateur->getPseudo()); ?></span></span>
 					</a></li>
 					<?php
 				} ?>
