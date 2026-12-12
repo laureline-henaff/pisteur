@@ -1,0 +1,93 @@
+name: Compatibilité et migrations
+
+on:
+  pull_request:
+    branches: [master]
+  push:
+    branches: [master]
+  workflow_dispatch:
+  schedule:
+    - cron: '23 7 * * 1'
+
+permissions:
+  contents: read
+
+jobs:
+  php:
+    name: PHP ${{ matrix.php }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['8.3', '8.4', '8.5', '8.6']
+    container: php:${{ matrix.php }}-cli
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Vérifier la syntaxe des fichiers PHP
+        run: find . -name .git -prune -o -type f -name '*.php' -print0 | xargs -0 -r -n 1 php -l
+        shell: bash
+
+      - name: Exécuter les scripts métier sans base de données
+        working-directory: modele
+        run: |
+          for test in Point PointDeTrace Trace Utilisateur Outils; do
+            echo "Test $test"
+            php -d error_reporting=E_ALL "$test.test.php" > /dev/null
+          done
+
+  veille:
+    name: Veille des bibliothèques
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Comparer les versions aux registres publics
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import re
+          from pathlib import Path
+          from urllib.request import urlopen
+
+          def fetch_json(url):
+              with urlopen(url, timeout=20) as response:
+                  return json.load(response)
+
+          mobile_detect = Path("Mobile_Detect.php").read_text(encoding="utf-8")
+          detect_used = re.search(r"const VERSION\s*=\s*'([0-9.]+)'", mobile_detect)[1]
+          index = Path("index.php").read_text(encoding="utf-8")
+          jquery_mobile_used = re.search(r'\$version\s*=\s*"([0-9.]+)"', index)[1]
+          head = Path("vues/head.php").read_text(encoding="utf-8")
+          active_block = re.split(r'if \(\$version == "' + re.escape(jquery_mobile_used) + r'"', head)[1]
+          jquery_used = re.search(
+              r'code\.jquery\.com/jquery-([0-9.]+)\.min\.js', active_block.split("<?php };")[0]
+          )[1]
+
+          jquery = fetch_json("https://registry.npmjs.org/jquery/latest")["version"]
+          package = "mobiledetect/mobiledetectlib"
+          releases = fetch_json(f"https://repo.packagist.org/p2/{package}.json")["packages"][package]
+          stable = [item["version"].lstrip("v") for item in releases
+                    if re.fullmatch(r"v?\d+\.\d+\.\d+", item["version"])]
+          detect = max(stable, key=lambda version: tuple(map(int, version.split("."))))
+
+          with Path(os.environ["GITHUB_STEP_SUMMARY"]).open("a", encoding="utf-8") as summary:
+              summary.write(f"""## Bibliothèques à examiner
+
+          | Bibliothèque | Version utilisée | Dernière version stable |
+          | --- | --- | --- |
+          | jQuery | {jquery_used} | {jquery} |
+          | jQuery Mobile | {jquery_mobile_used} | [Projet arrêté](https://blog.jquery.com/2021/10/07/jquery-maintainers-continue-modernization-initiative-with-deprecation-of-jquery-mobile/) |
+          | Mobile Detect | {detect_used} | {detect} |
+
+          jQuery et jQuery Mobile doivent être traités ensemble. Une migration de Mobile Detect nécessite de vérifier le chargement de la classe et la détection dans le contrôleur de connexion.
+          """)
+          PY

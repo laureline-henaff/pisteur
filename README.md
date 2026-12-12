@@ -55,3 +55,11 @@ http://<serveur>/<dossier>/api/Connecter?pseudo=...&mdp=<sha1>&lang=json
 ## Tests
 
 Le dossier `modele/` contient des scripts de test pour chaque classe (`*.test.php`), à ouvrir dans un navigateur.
+
+## Suivi des migrations
+
+Le workflow **Compatibilité et migrations** vérifie la syntaxe du PHP et exécute les scripts métier indépendants de MySQL sur PHP 8.3 à 8.6. Il tourne sur les PR vers `master`, après chaque mise à jour de `master`, tous les lundis à 07 h 23 UTC et à la demande depuis GitHub Actions.
+
+Le résumé des exécutions planifiées, manuelles et sur `master` compare le jQuery chargé via CDN et la copie de Mobile Detect aux dernières versions publiées. La migration de jQuery doit être menée avec le remplacement de jQuery Mobile, dont le projet est arrêté. Les mises à jour des actions GitHub sont proposées séparément par Dependabot chaque lundi à 9 h (heure de Paris), une fois les mises à jour de version activées pour ce fork.
+
+Les tests nécessitant MySQL, le rendu des cartes Google Maps et les APK se vérifient séparément. Le code du DAO utilise encore `utf8_encode()` et `utf8_decode()`, dépréciées depuis PHP 8.2. La vérification syntaxique ne valide pas les parcours qui utilisent ces fonctions.
