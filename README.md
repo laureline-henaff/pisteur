@@ -45,6 +45,19 @@ http://<serveur>/<dossier>/api/Connecter?pseudo=...&mdp=<sha1>&lang=json
 - Apache avec `mod_rewrite` (pour l'API)
 - `Mobile_Detect` pour détecter le type de terminal
 
+Les versions de PHP sont celles testées en CI. Les versions des bibliothèques correspondent à celles chargées par l’application.
+
+<!-- readme-sync:start -->
+
+| Tool | Version |
+| --- | --- |
+| PHP (CI) | `8.3, 8.4, 8.5, 8.6` |
+| jQuery | `1.11.1` |
+| jQuery Mobile | `1.4.5` |
+| Mobile Detect | `2.8.17` |
+
+<!-- readme-sync:end -->
+
 ## Installation
 
 1. Copier le projet dans le dossier web d'un serveur Apache avec PHP et `mod_rewrite` activé.
@@ -58,7 +71,7 @@ Le dossier `modele/` contient des scripts de test pour chaque classe (`*.test.ph
 
 ## Suivi des migrations
 
-Le workflow **Compatibilité et migrations** vérifie la syntaxe du PHP et exécute les scripts métier indépendants de MySQL sur PHP 8.3 à 8.6. Il tourne sur les PR vers `master`, après chaque mise à jour de `master`, tous les lundis à 07 h 23 UTC et à la demande depuis GitHub Actions.
+Le workflow **Compatibilité et migrations** vérifie la syntaxe du PHP et exécute les scripts métier indépendants de MySQL sur les versions de PHP du tableau. Il tourne sur les PR vers `master`, après chaque mise à jour de `master`, tous les lundis à 07 h 23 UTC et à la demande depuis GitHub Actions.
 
 Le résumé des exécutions planifiées, manuelles et sur `master` compare le jQuery chargé via CDN et la copie de Mobile Detect aux dernières versions publiées. La migration de jQuery doit être menée avec le remplacement de jQuery Mobile, dont le projet est arrêté. Le même workflow vérifie les actions GitHub et conserve leurs références épinglées à un commit. Il propose les mises à jour le lundi après validation PHP. Un lancement manuel reste en simulation tant que l’option `publier` est décochée.
 
