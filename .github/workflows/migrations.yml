@@ -6,11 +6,20 @@ on:
   push:
     branches: [master]
   workflow_dispatch:
+    inputs:
+      publier:
+        description: Ouvrir la PR de mise à jour des actions
+        type: boolean
+        default: false
   schedule:
     - cron: '23 7 * * 1'
 
 permissions:
   contents: read
+
+concurrency:
+  group: migrations-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   php:
@@ -40,16 +49,27 @@ jobs:
           done
 
   veille:
-    name: Veille des bibliothèques
-    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || github.event_name == 'push'
+    name: Veille des bibliothèques et des actions GitHub
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    outputs:
+      actions: ${{ steps.actions.outputs.changed }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          fetch-depth: 2
+
+      - name: Vérifier les fichiers modifiés
+        id: scope
+        if: github.event_name == 'pull_request'
+        run: |
+          if ! git diff --quiet HEAD^1 HEAD -- .github/workflows/migrations.yml .github/scripts/check-actions.py; then
+            echo "bot=true" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Comparer les versions aux registres publics
+        if: github.event_name != 'pull_request' || steps.scope.outputs.bot == 'true'
         run: |
           python3 - <<'PY'
           import json
@@ -91,3 +111,76 @@ jobs:
           jQuery et jQuery Mobile doivent être traités ensemble. Une migration de Mobile Detect nécessite de vérifier le chargement de la classe et la détection dans le contrôleur de connexion.
           """)
           PY
+
+      - name: Préparer les mises à jour des actions
+        id: actions
+        if: github.event_name != 'pull_request' || steps.scope.outputs.bot == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          dossier="$RUNNER_TEMP/pisteur-actions"
+          mkdir -p "$dossier"
+          python3 .github/scripts/check-actions.py "$dossier"
+          if [[ -s "$dossier/actions.md" ]]; then
+            printf '### Actions GitHub à mettre à jour\n\n' >> "$GITHUB_STEP_SUMMARY"
+            cat "$dossier/actions.md" >> "$GITHUB_STEP_SUMMARY"
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: steps.actions.outputs.changed == 'true'
+        with:
+          name: pisteur-actions
+          path: ${{ runner.temp }}/pisteur-actions/
+          if-no-files-found: error
+          retention-days: 7
+
+  proposer-actions:
+    name: Ouvrir la PR des actions GitHub
+    needs: [php, veille]
+    if: needs.veille.outputs.actions == 'true' && github.ref_name == github.event.repository.default_branch && (github.event_name == 'schedule' || inputs.publier)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: pisteur-actions
+          path: ${{ runner.temp }}/pisteur-actions
+
+      - name: Publier la mise à jour des actions
+        env:
+          GH_TOKEN: ${{ secrets.PISTEUR_WORKFLOWS_TOKEN }}
+          BASE: ${{ github.event.repository.default_branch }}
+        run: |
+          dossier="$RUNNER_TEMP/pisteur-actions"
+          cat "$dossier/actions.md" >> "$GITHUB_STEP_SUMMARY"
+          if [[ -z "$GH_TOKEN" ]]; then
+            echo "PISTEUR_WORKFLOWS_TOKEN est nécessaire pour publier la PR de workflow. Le fichier candidat est disponible dans les artefacts." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          actuelle=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/$BASE" --jq .object.sha)
+          if [[ "$actuelle" != "$GITHUB_SHA" ]]; then
+            echo "La branche cible a avancé depuis la préparation." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          existante=$(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls?state=open&base=$BASE&per_page=100" \
+            --jq '.[] | select(.head.ref | test("^(automation/pisteur-actions-|dependabot/)")) | .html_url')
+          if [[ -n "$existante" ]]; then
+            printf 'Une PR pour les actions est déjà ouverte :\n%s\n' "$existante" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          cp "$dossier/migrations.yml" .github/workflows/migrations.yml
+          git add .github/workflows/migrations.yml
+          git diff --cached --check
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Mettre à jour les actions GitHub de pisteur"
+          branche="automation/pisteur-actions-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          gh auth setup-git
+          git push origin "HEAD:refs/heads/$branche"
+          gh pr create --base "$BASE" --head "$branche" --title "Mettre à jour les actions GitHub de pisteur" \
+            --body-file "$dossier/actions.md" >> "$GITHUB_STEP_SUMMARY"
