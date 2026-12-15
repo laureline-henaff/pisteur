@@ -11,8 +11,9 @@ from versions import library_versions
 
 
 def installed_dependencies():
-    jquery, jquery_mobile, detect = library_versions()
+    jquery, migrate, jquery_mobile, detect = library_versions()
     yield "npm", "jquery", jquery
+    yield "npm", "jquery-migrate", migrate
     yield "npm", "jquery-mobile", jquery_mobile
     yield "composer", "mobiledetect/mobiledetectlib", detect
 

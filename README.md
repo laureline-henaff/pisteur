@@ -52,7 +52,8 @@ Les versions de PHP sont celles testées en CI. Les versions des bibliothèques 
 | Tool | Version |
 | --- | --- |
 | PHP (CI) | `8.3, 8.4, 8.5, 8.6` |
-| jQuery | `1.11.1` |
+| jQuery | `3.7.1` |
+| jQuery Migrate | `3.5.2` |
 | jQuery Mobile | `1.4.5` |
 | Mobile Detect | `2.8.17` |
 
@@ -75,9 +76,9 @@ Le workflow **Maintenance de pisteur** vérifie la syntaxe du PHP et exécute le
 
 Le tableau des versions est généré à partir de la matrice PHP et des bibliothèques utilisées par l’application. Les PR vérifient que le tableau est à jour. Pour le régénérer localement, exécutez `python3 .github/scripts/versions.py readme` à la racine du dépôt.
 
-Le résumé des exécutions planifiées, manuelles et sur `master` compare le jQuery chargé via CDN et la copie de Mobile Detect aux dernières versions publiées. La migration de jQuery doit être menée avec le remplacement de jQuery Mobile, dont le projet est arrêté. Le workflow vérifie aussi les mises à jour des actions GitHub et conserve leurs références épinglées à un commit.
+Le résumé des exécutions planifiées, manuelles et sur `master` compare le jQuery chargé via CDN et la copie de Mobile Detect aux dernières versions publiées. jQuery Migrate assure la compatibilité de jQuery Mobile 1.4.5 avec jQuery 3. Le workflow vérifie aussi les mises à jour des actions GitHub et conserve leurs références épinglées à un commit.
 
-Le workflow interroge directement la [base publique des avis GitHub](https://github.com/advisories) avec le jeton automatique de GitHub Actions. Il vérifie jQuery, jQuery Mobile, Mobile Detect et les actions épinglées du workflow. Sur un dépôt public, le résumé indique le nombre d’avis correspondant aux versions vérifiées. Pour consulter les détails localement, exécutez `GITHUB_STEP_SUMMARY=avis.md python3 .github/scripts/security.py` depuis la racine du dépôt avec GitHub CLI connecté. Si la consultation échoue, le résumé l’indique et les autres étapes de maintenance continuent.
+Le workflow interroge directement la [base publique des avis GitHub](https://github.com/advisories) avec le jeton automatique de GitHub Actions. Il vérifie jQuery, jQuery Migrate, jQuery Mobile, Mobile Detect et les actions épinglées du workflow. Sur un dépôt public, le résumé indique le nombre d’avis correspondant aux versions vérifiées. Pour consulter les détails localement, exécutez `GITHUB_STEP_SUMMARY=avis.md python3 .github/scripts/security.py` depuis la racine du dépôt avec GitHub CLI connecté. Si la consultation échoue, le résumé l’indique et les autres étapes de maintenance continuent.
 
 Après validation PHP, l’exécution du lundi propose dans une même PR brouillon les mises à jour disponibles pour le workflow et le tableau du README. L’option `publier` permet aussi d’ouvrir cette PR lors d’un lancement manuel sur la branche par défaut. Le bot utilise le secret `PISTEUR_WORKFLOWS_TOKEN`, autorisé à écrire les contenus, les pull requests et les workflows de pisteur. Sans ce secret ou en simulation, les fichiers candidats sont disponibles dans les artefacts de l’exécution.
 
