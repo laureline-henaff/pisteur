@@ -69,12 +69,14 @@ Les versions de PHP sont celles testées en CI. Les versions des bibliothèques 
 
 Le dossier `modele/` contient des scripts de test pour chaque classe (`*.test.php`), à ouvrir dans un navigateur.
 
-## Suivi des migrations
+## Maintenance
 
-Le workflow **Compatibilité et migrations** vérifie la syntaxe du PHP et exécute les scripts métier indépendants de MySQL sur les versions de PHP du tableau. Il tourne sur les PR vers `master`, après chaque mise à jour de `master`, tous les lundis à 07 h 23 UTC et à la demande depuis GitHub Actions.
+Le workflow **Maintenance de pisteur** vérifie la syntaxe du PHP et exécute les scripts métier indépendants de MySQL sur les versions de PHP du tableau. Il tourne sur les PR vers `master`, après chaque mise à jour de `master`, tous les lundis à 07 h 23 UTC et à la demande depuis GitHub Actions.
 
-Le résumé des exécutions planifiées, manuelles et sur `master` compare le jQuery chargé via CDN et la copie de Mobile Detect aux dernières versions publiées. La migration de jQuery doit être menée avec le remplacement de jQuery Mobile, dont le projet est arrêté. Le même workflow vérifie les actions GitHub et conserve leurs références épinglées à un commit. Il propose les mises à jour le lundi après validation PHP. Un lancement manuel reste en simulation tant que l’option `publier` est décochée.
+Le tableau des versions est généré à partir de la matrice PHP et des bibliothèques utilisées par l’application. Les PR vérifient que le tableau est à jour. Pour le régénérer localement, exécutez `python3 .github/scripts/versions.py readme` à la racine du dépôt.
 
-Pour ouvrir une PR qui modifie le workflow, le bot utilise le secret `PISTEUR_WORKFLOWS_TOKEN`, autorisé à écrire les contenus, les pull requests et les workflows de pisteur. Sans ce secret, il joint le fichier candidat à l’exécution.
+Le résumé des exécutions planifiées, manuelles et sur `master` compare le jQuery chargé via CDN et la copie de Mobile Detect aux dernières versions publiées. La migration de jQuery doit être menée avec le remplacement de jQuery Mobile, dont le projet est arrêté. Le workflow vérifie aussi les mises à jour des actions GitHub et conserve leurs références épinglées à un commit.
+
+Après validation PHP, l’exécution du lundi propose dans une même PR brouillon les mises à jour disponibles pour le workflow et le tableau du README. L’option `publier` permet aussi d’ouvrir cette PR lors d’un lancement manuel sur la branche par défaut. Le bot utilise le secret `PISTEUR_WORKFLOWS_TOKEN`, autorisé à écrire les contenus, les pull requests et les workflows de pisteur. Sans ce secret ou en simulation, les fichiers candidats sont disponibles dans les artefacts de l’exécution.
 
 Les tests nécessitant MySQL, le rendu des cartes Google Maps et les APK se vérifient séparément. Le code du DAO utilise encore `utf8_encode()` et `utf8_decode()`, dépréciées depuis PHP 8.2. La vérification syntaxique ne valide pas les parcours qui utilisent ces fonctions.
