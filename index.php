@@ -29,7 +29,6 @@ session_start();		// permet d'utiliser des variables de session
 include_once ('modele/parametres.php');
 
 // choix des styles graphiques
-$version = "1.4.5";			// choix de la version de JQuery Mobile (voir fichier head.php) : 1.2.0,  1.2.1,  1.3.2,  1.4.5
 $themeNormal = "a";			// thème de base
 $themeProbleme = "b";		// thème utilisé pour afficher un message en cas de problème
 $transition ="flip";		// transition lors des changements de page (pop, flip, fade, turn, flow, slidefade, slide, slideup, slidedown)

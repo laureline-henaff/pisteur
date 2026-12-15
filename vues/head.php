@@ -8,7 +8,7 @@
 //  - jeu de caractères
 //  - balises <meta>
 //  - l'icone de l'application
-//  - la feuille de styles et le framework JQuery Mobile (en fonction de la variable $version réglée dans index.php
+//  - la feuille de styles et le framework jQuery Mobile
 
 
 // fonctions d'affichage communes aux vues (e, icone, avatar…)
@@ -27,30 +27,15 @@ include_once ('vues/outils_vue.php');
 		<link rel="icon" type="image/png" href="./images/favicon.png" />
 		<link rel="apple-touch-icon" href="./images/apple-touch-icon.png" />
 
-<?php
-if ($version == "1.2.0" ) { ?>
-		<link rel="stylesheet" href="http://code.jquery.com/mobile/1.2.0/jquery.mobile-1.2.0.min.css">
-		<script src="http://code.jquery.com/jquery-1.8.2.min.js"></script>
-		<script src="http://code.jquery.com/mobile/1.2.0/jquery.mobile-1.2.0.min.js"></script>
-<?php };
-
-if ($version == "1.2.1" ) { ?>
-		<link rel="stylesheet" href="http://code.jquery.com/mobile/1.2.1/jquery.mobile-1.2.1.min.css" />
-		<script src="http://code.jquery.com/jquery-1.8.3.min.js"></script>
-		<script src="http://code.jquery.com/mobile/1.2.1/jquery.mobile-1.2.1.min.js"></script>
-<?php };
-
-if ($version == "1.3.2" ) { ?>
-		<link rel="stylesheet" href="http://code.jquery.com/mobile/1.3.2/jquery.mobile-1.3.2.min.css" />
-		<script src="http://code.jquery.com/jquery-1.9.1.min.js"></script>
-		<script src="http://code.jquery.com/mobile/1.3.2/jquery.mobile-1.3.2.min.js"></script>
-<?php };
-
-if ($version == "1.4.5" ) { ?>
-		<link rel="stylesheet" href="http://code.jquery.com/mobile/1.4.5/jquery.mobile-1.4.5.min.css">
-		<script src="http://code.jquery.com/jquery-1.11.1.min.js"></script>
-		<script src="http://code.jquery.com/mobile/1.4.5/jquery.mobile-1.4.5.min.js"></script>
-<?php }; ?>
+		<link rel="stylesheet" href="https://code.jquery.com/mobile/1.4.5/jquery.mobile-1.4.5.min.css"
+			integrity="sha384-/Ayp+mRNZjWzcpWvoDvKSHShOLWNo8Xvhjt1jsuzrSlEUnuydeBTHeA13ApkKvSP" crossorigin="anonymous">
+		<script src="https://code.jquery.com/jquery-3.7.1.min.js"
+			integrity="sha384-1H217gwSVyLSIfaLxHbE7dRb3v4mYCKbpQvzx0cegeju1MVsGrX5xXxAvs/HgeFs" crossorigin="anonymous"></script>
+		<!-- Compatibilité de jQuery Mobile 1.4.5 avec les API de jQuery 3. -->
+		<script src="https://code.jquery.com/jquery-migrate-3.5.2.min.js"
+			integrity="sha384-q8xaSZ1piumPohq/TeRG7Teq801W0tUq/00Kt0PcnM9d4hb3w9+vMocDmnPq72ts" crossorigin="anonymous"></script>
+		<script src="https://code.jquery.com/mobile/1.4.5/jquery.mobile-1.4.5.min.js"
+			integrity="sha384-u7i0wHEdsFrw92D1Z0sk2r6kiOGnZJhnawPUT0he8TRKfD4/XMEsj22l/cHFXO3v" crossorigin="anonymous"></script>
 
 		<!-- feuille de style de l'application, chargée après celle de jQuery Mobile pour la remplacer -->
 		<link rel="stylesheet" href="./styles/pisteur.css">

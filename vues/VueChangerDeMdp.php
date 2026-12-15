@@ -19,70 +19,25 @@
 		<?php include_once ('vues/head.php'); ?>
 		
 		<script>
-				// associe une fonction à l'événement pageinit
-				$(document).bind('pageinit', function() {
-					// l'événement "click" de la case à cocher "caseAfficherMdp" est associé à la fonction "afficherMdp"
-					$('#caseAfficherMdp').click( afficherMdp );
-				
-					<?php if ($typeMessage != '') { ?>
-						// affiche la boîte de dialogue 'affichage_message'
-						$.mobile.changePage('#affichage_message', {transition: "<?php echo $transition; ?>"});
-					<?php } ?>
-				} );
-			
-			
-			// associe une fonction à l'événement click sur la case à cocher 'caseAfficherMdp'
-			$('#caseAfficherMdp').live('click', function() {
-				if ($('#caseAfficherMdp').attr('checked') == true) {
-					('#txtNouveauMdp').attr('type', 'text');
-					('#txtNouveauMdp').input('refresh');
-					('#txtConfirmationMdp').attr('type', 'text');
-					('#txtConfirmationMdp').input('refresh');
-					//window.alert('true');
-				}
-				else {
-					('#txtNouveauMdp').attr('type', 'password');
-					('#txtNouveauMdp').input('refresh');
-					('#txtConfirmationMdp').attr('type', 'password');
-					('#txtConfirmationMdp').input('refresh');
-					//window.alert('false');
-				};
-			} );
+			$(document).on('pageinit', '.page-changer-mdp', function() {
+				$(this).on('change', '#caseAfficherMdp', function() {
+					const type = this.checked ? 'text' : 'password';
+					$(this.form).find('#txtNouveauMdp, #txtConfirmationMdp').attr('type', type);
+				});
 
-			// selon l'état de la case, le type des zones de saisie est "text" ou "password"
-			// Fonction jQuery
-			function afficherMdp() {
-				// tester si la case est cochée
-				if ( $("#caseAfficherMdp").is(":checked") ) {
-					// les 2 zones passent en <input type="text">
-					$('#txtNouveauMdp').attr('type', 'text');
-					$('#txtConfirmationMdp').attr('type', 'text');
-				}
-				else {
-					// les 2 zones passent en <input type="password">
-					$('#txtNouveauMdp').attr('type', 'password');
-					$('#txtConfirmationMdp').attr('type', 'password');
-				};
-			}
-
-			// selon l'état de la case, le type des zones de saisie est "text" ou "password"
-			// fonction JavaScript	
-			function afficherMdp2()
-			{	if (document.getElementById("caseAfficherMdp").checked == true)
-				{	document.getElementById("txtNouveauMdp").type="text";
-					document.getElementById("txtConfirmationMdp").type="text";
-					// window.alert('true');
-				}
-				else
-				{	document.getElementById("txtNouveauMdp").type="password";
-					document.getElementById("txtConfirmationMdp").type="password";
-					// window.alert('false');
-				}
-			};
+				<?php if ($typeMessage != '') { ?>
+					$(this).one('pageshow', function() {
+						$.mobile.changePage('#affichage_message', {
+							transition: "<?php echo $transition; ?>",
+							changeHash: false
+						});
+					});
+				<?php } ?>
+			});
 		</script>
 	</head> 
 	<body>
-		<div data-role="page" id="page_principale">
+		<div data-role="page" id="page_principale" class="page-changer-mdp">
 			<div data-role="header" data-theme="<?php echo $themeNormal; ?>">
 				<h4><?php echo $TITRE_APPLI; ?></h4>
 				<a href="index.php?action=Menu" data-transition="<?php echo $transition; ?>">Retour menu</a>

@@ -18,28 +18,24 @@ def extract(pattern, content, source):
 def library_versions():
     mobile_detect = Path("Mobile_Detect.php").read_text(encoding="utf-8")
     detect = extract(r"""^\s*const VERSION\s*=\s*['"]([0-9.]+)['"]""", mobile_detect, "Mobile_Detect.php")
-    index = Path("index.php").read_text(encoding="utf-8")
-    jquery_mobile = extract(r"""^\s*\$version\s*=\s*['"]([0-9.]+)['"]""", index, "index.php")
     head = Path("vues/head.php").read_text(encoding="utf-8")
-    active_block = extract(
-        r"""^\s*if\s*\(\s*\$version\s*==\s*['"]"""
-        + re.escape(jquery_mobile)
-        + r"""['"]\s*\)\s*\{([\s\S]*?)<\?php\s*\}""",
-        head,
-        "vues/head.php",
+    jquery = extract(r"code\.jquery\.com/jquery-([0-9.]+)\.min\.js", head, "vues/head.php")
+    migrate = extract(r"code\.jquery\.com/jquery-migrate-([0-9.]+)\.min\.js", head, "vues/head.php")
+    jquery_mobile = extract(
+        r"code\.jquery\.com/mobile/[\d.]+/jquery\.mobile-([0-9.]+)\.min\.js", head, "vues/head.php"
     )
-    jquery = extract(r"code\.jquery\.com/jquery-([0-9.]+)\.min\.js", active_block, "vues/head.php")
-    return jquery, jquery_mobile, detect
+    return jquery, migrate, jquery_mobile, detect
 
 
 def sync_readme():
     workflow = Path(".github/workflows/migrations.yml").read_text(encoding="utf-8")
     # La liste de la matrice est écrite sur une ligne au format JSON, valide en YAML.
     php = json.loads(extract(r"^[ \t]+php:[ \t]*(\[.*\])[ \t]*$", workflow, "migrations.yml"))
-    jquery, jquery_mobile, detect = library_versions()
+    jquery, migrate, jquery_mobile, detect = library_versions()
     versions = (
         ("PHP (CI)", ", ".join(php)),
         ("jQuery", jquery),
+        ("jQuery Migrate", migrate),
         ("jQuery Mobile", jquery_mobile),
         ("Mobile Detect", detect),
     )
@@ -68,7 +64,7 @@ def fetch_json(url):
 
 
 def report_latest():
-    jquery_used, jquery_mobile_used, detect_used = library_versions()
+    jquery_used, migrate_used, jquery_mobile_used, detect_used = library_versions()
     jquery = fetch_json("https://registry.npmjs.org/jquery/latest")["version"]
     package = "mobiledetect/mobiledetectlib"
     releases = fetch_json(f"https://repo.packagist.org/p2/{package}.json")["packages"][package]
@@ -82,10 +78,11 @@ def report_latest():
 | Bibliothèque | Version utilisée | Dernière version stable |
 | --- | --- | --- |
 | jQuery | {jquery_used} | {jquery} |
+| jQuery Migrate | {migrate_used} | Branche 3.x pour la compatibilité avec jQuery 3 |
 | jQuery Mobile | {jquery_mobile_used} | [Projet arrêté](https://blog.jquery.com/2021/10/07/jquery-maintainers-continue-modernization-initiative-with-deprecation-of-jquery-mobile/) |
 | Mobile Detect | {detect_used} | {detect} |
 
-jQuery et jQuery Mobile doivent être traités ensemble. Une migration de Mobile Detect nécessite de vérifier le chargement de la classe et la détection dans le contrôleur de connexion.
+jQuery Mobile utilise jQuery Migrate pour fonctionner avec jQuery 3. Une migration de Mobile Detect nécessite de vérifier le chargement de la classe et la détection dans le contrôleur de connexion.
 """)
 
 
