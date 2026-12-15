@@ -12,9 +12,9 @@ ACTION = re.compile(
 )
 
 
-def github_api(path, field):
+def github_api(path, *options):
     return subprocess.check_output(
-        ["gh", "api", path, "--jq", field], text=True, timeout=30
+        ["gh", "api", path, *options], encoding="utf-8", timeout=30
     ).strip()
 
 
@@ -30,10 +30,10 @@ def prepare(directory):
     def replace(match):
         prefix, repo, current_sha, current = match.groups()
         if repo not in releases:
-            tag = github_api(f"repos/{repo}/releases/latest", ".tag_name")
+            tag = github_api(f"repos/{repo}/releases/latest", "--jq", ".tag_name")
             if not re.fullmatch(r"v?\d+\.\d+\.\d+", tag):
                 raise RuntimeError(f"Version stable inattendue pour {repo} : {tag}")
-            sha = github_api(f"repos/{repo}/commits/{tag}", ".sha")
+            sha = github_api(f"repos/{repo}/commits/{tag}", "--jq", ".sha")
             if not re.fullmatch(r"[a-f0-9]{40}", sha):
                 raise RuntimeError(f"SHA invalide pour {repo}@{tag}")
             releases[repo] = tag.removeprefix("v"), sha
