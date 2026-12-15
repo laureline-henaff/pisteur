@@ -77,6 +77,8 @@ Le tableau des versions est généré à partir de la matrice PHP et des bibliot
 
 Le résumé des exécutions planifiées, manuelles et sur `master` compare le jQuery chargé via CDN et la copie de Mobile Detect aux dernières versions publiées. La migration de jQuery doit être menée avec le remplacement de jQuery Mobile, dont le projet est arrêté. Le workflow vérifie aussi les mises à jour des actions GitHub et conserve leurs références épinglées à un commit.
 
+Sur la branche par défaut, le résumé indique également si Dependabot signale des alertes ouvertes et renvoie vers l’onglet Sécurité pour les détails. Activez les alertes Dependabot dans les réglages du dépôt et ajoutez le secret Actions `PISTEUR_DEPENDABOT_TOKEN` avec un jeton GitHub limité à pisteur et à la permission de lecture **Dependabot alerts**. Si la consultation est indisponible, le résumé l’indique et la maintenance continue.
+
 Après validation PHP, l’exécution du lundi propose dans une même PR brouillon les mises à jour disponibles pour le workflow et le tableau du README. L’option `publier` permet aussi d’ouvrir cette PR lors d’un lancement manuel sur la branche par défaut. Le bot utilise le secret `PISTEUR_WORKFLOWS_TOKEN`, autorisé à écrire les contenus, les pull requests et les workflows de pisteur. Sans ce secret ou en simulation, les fichiers candidats sont disponibles dans les artefacts de l’exécution.
 
 Les tests nécessitant MySQL, le rendu des cartes Google Maps et les APK se vérifient séparément. Le code du DAO utilise encore `utf8_encode()` et `utf8_decode()`, dépréciées depuis PHP 8.2. La vérification syntaxique ne valide pas les parcours qui utilisent ces fonctions.
